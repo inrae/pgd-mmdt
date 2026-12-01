@@ -68,11 +68,12 @@ function getfield_datasetContact($metadata, $df, $dico)
 {
 	$json='';
 	$sep='';
+	$BN="-";
 	foreach($metadata[$df[0]] as $name) {
 		$institute=$email='';
 		$idx=find_dico($dico, $name, array(0,' ',1));
 		if ($idx>-1) {
-			$name=$dico[$idx][0].' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $email=$dico[$idx][4];
+			$name=str_replace(" ",$BN,$dico[$idx][0]).' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $email=$dico[$idx][4];
 		}
 		$json.=$sep.'{"datasetContactName":'.simpleField('datasetContactName',$name);
 		if (strlen($institute))
@@ -90,11 +91,12 @@ function getfield_author($metadata, $df, $dico)
 {
 	$json='';
 	$sep='';
+	$BN="-";
 	foreach($metadata[$df[0]] as $name) {
 		$institute=$orcid='';
 		$idx=find_dico($dico, $name, array(0,' ',1));
 		if ($idx>-1) {
-			$name=$dico[$idx][0].' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $orcid=$dico[$idx][3];
+			$name=str_replace(" ",$BN,$dico[$idx][0]).' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $orcid=$dico[$idx][3];
 		}
 		$json.=$sep.'{"authorName":'.simpleField('authorName',$name);
 		if (strlen($institute))
@@ -114,6 +116,7 @@ function getfield_contributor($metadata, $df, $arr_dico)
 	$json='';
 	$sep='';
 	$cnt=0;
+	$BN="-";
 	foreach($df as $arr) {
 		$mkey=$arr[0]; $dkey=$arr[1]; $dico=$arr_dico[$cnt];
 		$names = $metadata[ $mkey ];
@@ -122,7 +125,7 @@ function getfield_contributor($metadata, $df, $arr_dico)
 			$institute=$orcid='';
 			$idx=find_dico($dico, $name, array(0,' ',1));
 			if ($idx>-1) {
-				$name=$dico[$idx][0].' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $orcid=$dico[$idx][3];
+				$name=str_replace(" ",$BN,$dico[$idx][0]).' '.$dico[$idx][1]; $institute=$dico[$idx][2]; $orcid=$dico[$idx][3];
 			}
 			$json.=$sep.'{"contributorType":'.cvField('contributorType',$dkey).
 						',"contributorName":'.simpleField('contributorName',$name);
@@ -151,11 +154,11 @@ function getfield_producer($metadata, $df, $dico)
 			$name=$dico[$idx][0]; $institute=$dico[$idx][1]; $url_producer=$dico[$idx][2]; $url_logo=$dico[$idx][3];
 		}
 		$json.= $sep.'{"producerName":'.simpleField('producerName',$name);
-		if (strlen($institute))
+		if (strlen($institute ?? ''))
 			$json.= ',"producerAffiliation":'.simpleField('producerAffiliation',$institute);
-		if (strlen($url_producer))
+		if (strlen($url_producer ?? ''))
 			$json.= ',"producerURL":'.simpleField('producerURL',$url_producer);
-		if (strlen($url_logo))
+		if (strlen($url_logo ?? ''))
 			$json.= ',"producerLogoURL":'.simpleField('producerLogoURL',$url_logo);
 		$json.='}';
 		$sep=',';
@@ -259,7 +262,7 @@ function getfield_otherReferences($metadata, $df, $dico)
 	$str='';
 	$sep='';
 	foreach($metadata[$df[0]] as $arr) {
-		if (strlen($arr['location'])>0 && preg_match('/^https?:/',$arr['location'])) {
+		if (strlen($arr['location'] ?? '')>0 && preg_match('/^https?:/',$arr['location'])) {
 			$str .= $sep.'"'.$arr['datatype'].': '.$arr['description'].', '.$arr['location'].'"';
 			//$str .= $sep.'"'.$arr['datatype'].': '.$arr['description'].', <a href=\\"'.$arr['location'].'\\" target=\\"_blank\\">'.$arr['location'].'</a>"';
 			$sep=',';

@@ -76,11 +76,12 @@ $HEADMAIN = $HEAD1.'
 
 #------------------------
 
+$infolog ='';
+
 # Authentication information if applicable
 $DEVJS = '';
 include ('inc/functions/auth.inc');
 
-$infolog ='';
 if (! is_null($AUTH_TOKEN)) {
     $ROLES = '';
     if (count($AUTH_ROLES)>0) $ROLES = implode(', ',$AUTH_ROLES);

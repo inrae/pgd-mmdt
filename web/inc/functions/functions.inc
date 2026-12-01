@@ -305,7 +305,8 @@ function find_into_cache($name)
 		$dico = tsvToArray($vocab_cache_file);
 		$idx=find_dico($dico, $name, array(0));
 		if ($idx>-1 && strlen($dico[$idx][1])>0 && strlen($dico[$idx][2])>0)
-		$out = array( $dico[$idx][1], $dico[$idx][2] );
+			$out = array( $dico[$idx][1], $dico[$idx][2] );
+//echo "$idx, $name : "; print_r($out); echo "<br>";
 		break;
 	} while(0);
 	
@@ -364,7 +365,8 @@ function get_term_info($dico, $name)
 
 		$idx=find_dico($dico, $name, array(0));
 		if ($idx>-1 && strlen($dico[$idx][1])>0 && strlen($dico[$idx][2])>0)
-		$out = array( $dico[$idx][1], $dico[$idx][2] );
+			$out = array( $dico[$idx][1], $dico[$idx][2] );
+		break;
 
 	} while(0);
 	
