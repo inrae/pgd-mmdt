@@ -119,6 +119,7 @@ WEB_CONTAINER | Docker container name of the Web interface | mmdt-web
 MONGO_VOL | Volume name for MongoDB | mmdt-mongodb
 MONGO_PORT | HTTP Port for MongoDB | 27017
 USER | Admin user in the htpasswd file | admin
+SSO | indicates if the SSO is installed | 0
 
 <br><br>
 
