@@ -13,6 +13,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Short name
 
 * Give your dataset a short name that can be seen as a unique persistent identifier or a name that will serve as a reference such as a project name. This name will then be mainly used to identify it and reference the metadata page via a URL. So it is not the main title of the dataset (see full title). Do not use spaces or non-alphanumeric characters. Only letters, numbers and underscores are allowed. The number of characters is limited to 20.
@@ -47,6 +48,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Status of the dataset
 
 * Choose a status for the dataset. This field is used for data management and will not subsequently be reported in the data repository (Dataverse or Zenodo).
@@ -108,6 +110,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Contacts
 
 * Person that users of the dataset can contact with questions. Based on the [People](../dictionary?dico=people) dictionary. Note that people defined as contact must have an email address defined via the dictionary.
@@ -167,6 +170,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Kind of Data
 
 * The type of data included in the files (e.g. survey data, machine-readable text, experimental data tables). The list of terms is imposed by Dataverse. Adding, modifying or deleting them may prevent uploading to the repository.
@@ -233,6 +237,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Species
 
 *  Specifiy the main species 
@@ -257,6 +262,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Additional information
 
 * Although it is preferable to put all data documents online via appropriate repositories (e.g. [protocols.io](https://www.protocols.io/) for protocols) or in an electronic laboratory notebook (e.g [eLabFTW](https://www.elabftw.net/)), you can nethertheless add any comments concerning the data which could prove useful in their generation, in their interpretation, in their location, ...
@@ -271,6 +277,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Resource Type
 
 * Choose the type of the resource. Based on [Datacite CV](http://purl.org/datacite/v4.4/ResourceTypeGeneral).

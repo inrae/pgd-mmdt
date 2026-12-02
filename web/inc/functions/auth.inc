@@ -160,7 +160,7 @@ do {
       }
       $AUTH_USER = $AUTH_TOKEN[$userattrib];
       $USER = in_array($AUTH_USER, $ADMINUSERS) ? $ADMINGROUP : $AUTH_USER;
-      if ($DEV) $DEVJS .= "console.log('Attribute = ".$userattrib.", USER = ".$USER."');";
+      if ($DEV) $DEVJS .= "console.log('USER = ".$USER." based on the ".$userattrib." attribute');";
       break;
    }
 

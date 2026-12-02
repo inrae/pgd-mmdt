@@ -365,7 +365,7 @@ function tsv2md($filename)
 			// section
 			if ($val[0] == 'section') {
 				if ( strlen($section)>0 ) $md .= "</div>\n\n.\n";
-				$md .= "## ".strtoupper($val[1])."\n\n* ".$val[2]."\n\n<div class=\"decal\" markdown=\"1\">\n";
+				$md .= "## ".strtoupper($val[1])."\n\n* ".$val[2]."\n\n<div class=\"decal\" markdown=\"1\">\n\n";
 				$section=$val[1];
 				continue;
 			}

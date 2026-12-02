@@ -9,6 +9,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Short name
 
 * Give your dataset a short name that can be seen as either an accession number or a persistent identifier. This name will then be mainly used to identify it and reference the metadata page via a URL. So it is not the main title of the dataset (see full title). Do not use spaces or non-alphanumeric characters. Only letters, numbers and underscores are allowed. The number of characters is limited to 20.
@@ -43,6 +44,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Status of the dataset
 
 * Choose a status from 
@@ -104,6 +106,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Contacts
 
 * Person that users of the dataset can contact with questions. Based on the [People](../dictionary?dico=people) dictionary. Note that people defined as contact must have an email address defined via the dictionary.
@@ -163,6 +166,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Keywords
 
 * A key term that describes an important aspect of the dataset and information about any controlled vocabulary used. Based on [BioPortal ontologies](https://bioportal.bioontology.org/ontologies) : EFO, JERM, EDAM, MS, NM, NCI, OBI, PO, PTO, AGRO, ECOCORE, IOBC, NCBITAXON.
@@ -229,6 +233,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Additional information
 
 * Although it is preferable to put all data documents online via appropriate repositories (e.g. [protocols.io](https://www.protocols.io/) for protocols) or in an electronic laboratory notebook (e.g [eLabFTW](https://www.elabftw.net/)), you can nethertheless add any comments concerning the data which could prove useful in their generation, in their interpretation, in their location, ...
@@ -243,6 +248,7 @@
 
 
 <div class="decal" markdown="1">
+
 ### Resource Type
 
 * Choose the type of the resource. Based on [Datacite CV](http://purl.org/datacite/v4.4/ResourceTypeGeneral).
