@@ -66,7 +66,9 @@ do {
    $AUTH_ID_TOKEN = getHeader('ID_Token');
    if ($DEV) $DEVJS .= "console.log('".$AUTH_IP_NAME." : ".$AUTH_ID_TOKEN."');";
 
+   //---------------------------
    // Local IP via Keycloak or External IP via Broker  
+   //---------------------------
    if ($AUTH_IP_NAME == "KEYCLOAK") {
       // Get role defined into the JWT payload
       $AUTH_USER = $AUTH_TOKEN['preferred_username'];
@@ -91,7 +93,9 @@ do {
       break;
    }
 
+   //---------------------------
    // External IP without going through Keycloak
+   //---------------------------
    if (! is_null($AUTH_IP) && isset($AUTH_IP[$AUTH_IP_NAME])) {
       $INFOS = $AUTH_IP[$AUTH_IP_NAME];
       if (count($INFOS)<3) break;
@@ -107,7 +111,7 @@ do {
           echo "<center>";
           echo "<br><img src=\"$PATH"."img/logo2.svg\" width=\"12%\"><br><br>";
           echo "<b>Userinfo Endpoint</b> : $USERINFO_ENDPOINT<br><br>";
-          echo "<b>ERROR : Failed to get user information</b><br>";
+          echo "<b>ERROR : Failed to get user information from the IdP</b><br>";
           echo "</center>";
           exit;
       }
@@ -127,7 +131,7 @@ do {
           echo "<br><img src=\"$PATH"."img/logo2.svg\" width=\"12%\"><br><br>";
           echo "<br>Welcome <b>".$AUTH_TOKEN['name']."</b><br><br>";
           echo "<b>ERROR : Acces refused</b><br>";
-          echo "<br>The scope <i>".$INFOS[1]."</i> is not defined<br>Please, contact the Administrator <br>";
+          echo "<br>The scope <i>".$INFOS[1]."</i> is not defined in user information returned by the IdP<br>Please, contact the Administrator <br>";
           echo "</center>";
           exit;
       }
@@ -148,9 +152,15 @@ do {
           exit;
       }
 
-      // If 'preferred_username' included in ADMINUSERS then role = ADMINGROUP
-      $AUTH_USER = $AUTH_TOKEN['preferred_username'];
+      // Set the appropriate attribute to check whether the user is in ADMINUSERS. If so, then role = ADMINGROUP.
+      if (count($INFOS)>3 && isset($AUTH_TOKEN[$INFOS[3]])) {
+          $userattrib = $INFOS[3];
+      } else {
+          $userattrib = 'preferred_username';
+      }
+      $AUTH_USER = $AUTH_TOKEN[$userattrib];
       $USER = in_array($AUTH_USER, $ADMINUSERS) ? $ADMINGROUP : $AUTH_USER;
+      if ($DEV) $DEVJS .= "console.log('Attribute = ".$userattrib.", USER = ".$USER."');";
       break;
    }
 
