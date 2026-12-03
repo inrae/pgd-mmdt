@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: access.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2024
+#
+
 $ID = genKEY();
 $crypt_url = 'tmp/'.$ID.'.txt';
 $key = isset($_POST['key']) ? $_POST['key'] : '';

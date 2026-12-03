@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: commonn.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2023-2025
+#
+
 // Test if Admin rights
 if (strlen($USER) && $USER !== $ADMINGROUP)	header("Location: ".$APPURL);
 

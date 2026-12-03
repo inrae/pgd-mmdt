@@ -31,6 +31,11 @@
 
 <?php
 
+# Nom du fichier: tsv2view.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2023-2025
+#
+
 do
 {
 	$json_url = 'conf/config_terms.json';

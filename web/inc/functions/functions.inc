@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: functions.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
 // Get the different dictionnaries from options / terms
 if (file_exists("./conf/options.json"))
 	$options = json_decode(file_get_contents("./conf/options.json"), NULL, 512, JSON_OBJECT_AS_ARRAY);

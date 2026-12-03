@@ -3,7 +3,7 @@
 # Dataverse implementation 
 #
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2022-2023
+# Copyright: (c) INRAE - 2022-2026
 #
 
 $DEBUG = isset($_GET['debug']) ? $_GET['debug'] : 0;

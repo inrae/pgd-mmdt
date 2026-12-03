@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: features.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2023-2025
+#
+
 # Get the HTML feature form depending on the field type
 function get_feature_form ($infos)
 {

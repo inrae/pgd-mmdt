@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: convert.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2023-2025
+#
+
 // JSON to TSV : Convert the current terminology definition file
 function json2tsv()
 {

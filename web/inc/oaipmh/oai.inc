@@ -284,6 +284,7 @@ if( isset( $_GET['verb'] ) ){
 	$PARAM = $_POST;
 }
 
+$xslt_polyfill_url_file = $APPURL."/xsl/xslt-polyfill.min.js";
 
 $OAI_DC_HEADER = 'xmlns:oai_dc="http://www.openarchives.org/OAI/2.0/oai_dc/"
        xmlns:dc="http://purl.org/dc/elements/1.1/"
@@ -296,7 +297,11 @@ echo '<?xml-stylesheet type="text/xsl" href="xsl/oai.xsl" ?>
 <OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"
        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
        xsi:schemaLocation="http://www.openarchives.org/OAI/2.0/ http://www.openarchives.org/OAI/2.0/OAI-PMH.xsd">
+<script xmlns="http://www.w3.org/1999/xhtml" src="'.$xslt_polyfill_url_file.'"></script>
+<script xmlns="http://www.w3.org/1999/xhtml">window.xsltPolyfillQuiet=false; window.xsltUsePolyfillOnlyIfNeeded=false;</script>
+<script xmlns="http://www.w3.org/1999/xhtml">window.xsltPolyfillSpinner="Processing XSLT, please wait...";</script>
 <responseDate>'.str_replace(' ','T',date("Y-m-d H:i:s")).'Z</responseDate>';
+
 
 do
 {

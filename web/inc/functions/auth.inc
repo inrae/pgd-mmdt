@@ -1,5 +1,10 @@
 <?php
 
+# Nom du fichier: auth.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2025-2026
+#
+
 /*
  * Get key value in header
  */
@@ -79,6 +84,7 @@ do {
       // If Role defined into the JWT payload XOR 'preferred_username' included in ADMINUSERS
       // Then role = ADMINGROUP
       $USER = in_array($ADMINGROUP, $AUTH_ROLES) || in_array($AUTH_USER, $ADMINUSERS) ? $ADMINGROUP : $AUTH_USER;
+      if ($DEV) $DEVJS .= "console.log('USER = ".$USER."');";
       // If no role defined Then Access Forbidden (403)
       if (count($AUTH_ROLES)==0) {
           echo "<center>";
@@ -115,15 +121,14 @@ do {
           echo "</center>";
           exit;
       }
-      $output_arr = json_decode($output_js, true);
       if ($DEV) $DEVJS .= "console.log(".$output_js.");";
+
+      // Merge Openid and Userinfo in the array
+      $output_arr = json_decode($output_js, true);
+      $AUTH_TOKEN = array_merge($AUTH_TOKEN, $output_arr);
 
       // Get 'name' and 'family_name'
       $AUTH_TOKEN['name'] = $output_arr['given_name'].' '.$output_arr['family_name'];
-
-      // Merge Openid and Userinfo in the array
-      $AUTH_TOKEN = array_merge($AUTH_TOKEN, $output_arr);
-      if ($DEV) $DEVJS .= "console.log(".json_encode($AUTH_TOKEN).");";
 
       // Get attributes defined by the scope in AUTH_IP (2nd parameter)
       if (!isset($AUTH_TOKEN[$INFOS[1]])) {
