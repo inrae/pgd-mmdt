@@ -6,6 +6,7 @@
 #
 # Loading config file
 require_once('inc/config/config.inc');
+include ('inc/functions/auth.inc');
 include ('inc/dictionary/save.inc');
 
 ?>

@@ -13,11 +13,12 @@
 # ./web/js/autocomplete/
 # ./web/inc/mapping/
 
-REPOS=pgd-mmdt     # name of the github repository
+REPOS=pgd-mmdt          # name of the github repository
  
-ROOTDIR=/opt/apps  # the path of the root directory where the maggot application is installed
-APP=pgd-mmdt       # name of the directory under the root directory corresponding to the maggot application
-SYSTEMCTL=0        # indicates if systemctl is used for stopping / starting the maggot application
+ROOTDIR=/opt/apps       # the path of the root directory where the maggot application is installed
+APP=pgd-mmdt            # name of the directory under the root directory corresponding to the maggot application
+SYSTEMCTL=0             # indicates if systemctl is used for stopping / starting the maggot application
+SERVICE=maggot.service  # Service name - see ./etc/maggot.service
 
 GITREPOS=https://github.com/inrae/${REPOS}.git
 
@@ -25,20 +26,17 @@ GITREPOS=https://github.com/inrae/${REPOS}.git
   cd $ROOTDIR
   # Stop APP
   [ $SYSTEMCTL -eq 0 ] && sudo sh ./$APP/run stop
-  [ $SYSTEMCTL -eq 1 ] && sudo systemctl stop $APP
+  [ $SYSTEMCTL -eq 1 ] && sudo systemctl stop $SERVICE
 
-  # Add 'prev' as postfix to the current APP directory
   PREV=${APP}.prev
-
-  # Delete old APP directory if exists
-  if [ -d $PREV ] && sudo rm -rf ./$PREV
+  [ -d $PREV ] && rm -rf $PREV
 
   echo
   echo "----------------------------------"
   echo "update $APP"
   echo "----------------------------------"
 
-  # Move the  current APP directory as a previous version
+  # Add 'prev' as postfix to the current APP directory
   sudo mv $APP $PREV
 
   # Get the source code from github
@@ -50,6 +48,9 @@ GITREPOS=https://github.com/inrae/${REPOS}.git
      for F in $(cat $LISTFILE | grep -v -E "^(#|$)"); do
           [ -f "$PREV/$F" ] && sudo cp ./$PREV/$F ./$APP/$(dirname $F)/
      done
+
+     # ncloud
+     sudo cp -rf ./$PREV/ncloud ./$APP/
 
      # Cache
      sudo cp -rf ./$PREV/web/cache ./$APP/web/
@@ -92,7 +93,10 @@ GITREPOS=https://github.com/inrae/${REPOS}.git
 
      # Restart APP
      [ $SYSTEMCTL -eq 0 ] && ( cd $APP; sudo sh ./run fullstart )
-     [ $SYSTEMCTL -eq 1 ] && systemctl start $APP
+     [ $SYSTEMCTL -eq 1 ] && sudo systemctl start $SERVICE
 
+     # Delete old APP directory
+     #sudo rm -rf ./$PREV
   fi
 )
+

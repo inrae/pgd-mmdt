@@ -2,7 +2,7 @@
 
 do {
 	if ($USER !== $ADMINGROUP) {
-		$msg = 'ERROR Only the admin account is allowed to save !!!';
+		$msg = 'ERROR You do not have admin privileges to save !!!';
 		break;
 	}
 
