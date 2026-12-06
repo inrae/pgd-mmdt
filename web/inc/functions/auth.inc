@@ -50,6 +50,7 @@ function getBearerToken()
  *  $AUTH_USER : login name
  *  $AUTH_ROLES : array of roles 
  *  $USER : login name depending on how the user logs in. If it belongs to the admin group, then populate as admin.
+ *  $DEVJS : Messages for the browser console - JavaScript
  */
 do {
 
@@ -72,11 +73,11 @@ do {
    if ($DEV) $DEVJS .= "console.log('".$AUTH_IP_NAME." : ".$AUTH_ID_TOKEN."');";
 
    //---------------------------
-   // Local IP via Keycloak or External IP via Broker  
+   // Local IdP via Keycloak or External IdP via Broker  
    //---------------------------
    if ($AUTH_IP_NAME == "KEYCLOAK") {
       // Get role defined into the JWT payload
-      $AUTH_USER = $AUTH_TOKEN['preferred_username'];
+      $AUTH_USER = $AUTH_TOKEN['preferred_username'];²
       if (array_key_exists('resource_access', $AUTH_TOKEN) &&
          array_key_exists($AUTH_TOKEN['azp'], $AUTH_TOKEN['resource_access']) &&
          array_key_exists('roles', $AUTH_TOKEN['resource_access'][$AUTH_TOKEN['azp']]))
@@ -94,13 +95,14 @@ do {
           echo "<br>Your account is registred but you must contact the administrator that will assign you a role<br>";
           echo "<br><a href=\"logout\">Logout</a><br><br>";
           echo "</center>";
+		  if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
       break;
    }
 
    //---------------------------
-   // External IP without going through Keycloak
+   // External IdP without going through Keycloak
    //---------------------------
    if (! is_null($AUTH_IP) && isset($AUTH_IP[$AUTH_IP_NAME])) {
       $INFOS = $AUTH_IP[$AUTH_IP_NAME];
@@ -119,25 +121,35 @@ do {
           echo "<b>Userinfo Endpoint</b> : $USERINFO_ENDPOINT<br><br>";
           echo "<b>ERROR : Failed to get user information from the IdP</b><br>";
           echo "</center>";
+		  if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
+
+      // In the event that a JWT is returned instead of a JSON object
+      if ($output_js[0] !== '{' && preg_match('/^((.*)\.(.*)\.(.*))/', $output_js, $matches))
+		  $output_js = base64_decode($matches[3]);
+
       if ($DEV) $DEVJS .= "console.log(".$output_js.");";
 
       // Merge Openid and Userinfo in the array
       $output_arr = json_decode($output_js, true);
-      $AUTH_TOKEN = array_merge($AUTH_TOKEN, $output_arr);
+      if (!is_null($output_arr))
+          $AUTH_TOKEN = array_merge($AUTH_TOKEN, $output_arr);
 
       // Get 'name' and 'family_name'
-      $AUTH_TOKEN['name'] = $output_arr['given_name'].' '.$output_arr['family_name'];
+      if (!isset($AUTH_TOKEN['family_name']) && isset($AUTH_TOKEN['usual_name']))
+          $AUTH_TOKEN['family_name'] = $AUTH_TOKEN['usual_name'];
+      $AUTH_TOKEN['name'] = $AUTH_TOKEN['given_name'].' '.$AUTH_TOKEN['family_name'];
 
       // Get attributes defined by the scope in AUTH_IP (2nd parameter)
       if (!isset($AUTH_TOKEN[$INFOS[1]])) {
           echo "<center>";
           echo "<br><img src=\"$PATH"."img/logo2.svg\" width=\"12%\"><br><br>";
           echo "<br>Welcome <b>".$AUTH_TOKEN['name']."</b><br><br>";
-          echo "<b>ERROR : Acces refused</b><br>";
+          echo "<b>ERROR 403 : Acces refused</b><br>";
           echo "<br>The scope <i>".$INFOS[1]."</i> is not defined in user information returned by the IdP<br>Please, contact the Administrator <br>";
           echo "</center>";
+		  if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
       if (is_array($AUTH_TOKEN[$INFOS[1]])) {
@@ -154,6 +166,7 @@ do {
           echo "<b>HTTP ERROR 403 : Acces refused</b><br>";
           echo "<br>You are not authorised to access to this application.<br>Please, contact the Administrator <br>";
           echo "</center>";
+		  if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
 

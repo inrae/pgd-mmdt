@@ -3,6 +3,7 @@
 $PATH='./';
 $FUNC='';
 
+# PATH_INFO
 
 if (isset($_SERVER['PATH_INFO']) && $_SERVER['PATH_INFO']) {
 	$urloptions = explode("/",$_SERVER['PATH_INFO']);
@@ -16,6 +17,8 @@ if (isset($_SERVER['PATH_INFO']) && $_SERVER['PATH_INFO']) {
 $TITLE = $MAINTITLE;
 
 #------------------------
+
+# HEAD section
 
 $HEAD1 = '
 	<meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
@@ -91,6 +94,8 @@ if (! is_null($AUTH_TOKEN)) {
 }
 
 #------------------------
+
+# Minimalist header
 
 $header_open='<div class="entete"><table width="100%"><tr>
 <td align="left"><img src="'.$PATH.'img/maggot-icon.png" height="32" width="35">&nbsp;<a class="entete" href="'.$PATH.'">'.$TITLE.'</a></td>
