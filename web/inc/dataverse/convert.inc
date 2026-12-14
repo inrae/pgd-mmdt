@@ -58,7 +58,7 @@ function cmd_api_dataverse($url, $method = 'GET', array $headers = [], $body = n
 
 	$output_arr = json_decode($output_js, true);
 	if ($output_arr === null) {
-		return ['status' => 'ERROR', 'message' => "Réponse non JSON (HTTP $http_code)", 'raw' => $output_js];
+		return ['status' => 'ERROR', 'message' => "Non-JSON response (HTTP $http_code)", 'raw' => $output_js];
 	}
 	return $output_arr;
 }
@@ -82,7 +82,7 @@ function send_api_dataverse($request, $upload, $mode = 'POST')
 
 	$json = file_get_contents($upload);
 	if ($json === false) {
-		return ['status' => 'ERROR', 'message' => "Impossible de lire le fichier $upload"];
+		return ['status' => 'ERROR', 'message' => "Unable to read the file $upload"];
 	}
 
 	return cmd_api_dataverse(
@@ -101,7 +101,7 @@ function send_file_dataverse($id, $file, $description, $tags, $update)
 	global $DV_API_URL;
 
 	if (!is_readable($file)) {
-		return ['status' => 'ERROR', 'message' => "Fichier illisible : $file"];
+		return ['status' => 'ERROR', 'message' => "Unreadable file : $file"];
 	}
 
 	$jsonData = json_encode([

@@ -62,6 +62,9 @@
 	return $output_arr;
 }
 
+/**
+* Get a record from Zenodo and returns the decoded JSON. 
+*/
 function get_api_zenodo($id = '') {
 	global $ZENODO_SERVER_URL;
 	$url = $ZENODO_SERVER_URL . '/api/deposit/depositions';
