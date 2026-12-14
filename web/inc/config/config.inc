@@ -66,9 +66,9 @@ $url_schema = $APPURL.'/conf/maggot-schema.json';
 $dataverse_urls = array('https://demo.recherche.data.gouv.fr',
                         'https://data-preproduction.inrae.fr',
                         'https://entrepot.recherche.data.gouv.fr');
-$DV_API = '/api/search';
-$DV_LICENSE_ETALAB = 1;
 $SERVER_URL='https://entrepot.recherche.data.gouv.fr';
+$DV_API = '/api/v1/search';
+$DV_LICENSE_ETALAB = 1;
 $PARENT='';
 
 
@@ -76,8 +76,8 @@ $PARENT='';
 $zenodo_urls = array('https://zenodo.org',
                      'https://zenodo-rdm-qa.web.cern.ch');
 
-$ZC_API = '/api/communities/';
 $ZENODO_SERVER_URL='https://zenodo.org';
+$ZC_API = '/api/communities/';
 $ZENODO_API_TOKEN='';
 $COMMUNITIES='';
 
@@ -112,7 +112,7 @@ $export_oai = 0;
 
 #------------------------
 
-// EXPERIMENTAL : Bloxberg Blockchain
+// EXPERIMENTAL : bloxberg Blockchain
 $BB_PUBLICKEY='';
 $BB_API_TOKEN='';
 $bloxberg_urls = array('https://certify.bloxberg.org/');

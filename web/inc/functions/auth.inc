@@ -77,7 +77,7 @@ do {
    //---------------------------
    if ($AUTH_IP_NAME == "KEYCLOAK") {
       // Get role defined into the JWT payload
-      $AUTH_USER = $AUTH_TOKEN['preferred_username'];²
+      $AUTH_USER = $AUTH_TOKEN['preferred_username'];
       if (array_key_exists('resource_access', $AUTH_TOKEN) &&
          array_key_exists($AUTH_TOKEN['azp'], $AUTH_TOKEN['resource_access']) &&
          array_key_exists('roles', $AUTH_TOKEN['resource_access'][$AUTH_TOKEN['azp']]))

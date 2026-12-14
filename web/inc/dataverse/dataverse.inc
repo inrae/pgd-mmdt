@@ -26,7 +26,6 @@ if( isset($_POST['btnpush']) ) {
 
 
 // Defines global variables for the native Dataverse API
-$DV_CURL = 'curl -H "X-Dataverse-key:'.$API_TOKEN.'"';
 $DV_API_URL = $SERVER_URL.'/api/v1';
 
 $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;

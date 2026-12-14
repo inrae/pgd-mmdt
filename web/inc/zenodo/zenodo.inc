@@ -377,10 +377,11 @@ do
 	
 	// Success
 	if (strlen($record_id)==0 && is_array($output_arr)) {
-		$link = $output_arr['links']['html'];
 		$bucket_link = $output_arr['links']['bucket'];
 		$record_id = $output_arr['record_id'];
 		$astyle = 'color: #2b5165; text-decoration: none;';
+		// $link = $output_arr['links']['html'];
+		$link = $ZENODO_SERVER_URL.'/uploads/'.$record_id;
 		$htmlsuccess="SUCCESS: The dataset ".$ds." has been created with success with the record ID: ".$record_id;
 		$htmlsuccess .= "<br>The corresponding URL is <a style=\"".$astyle."\" href=\"".$link."\" target=\"_blank\">".$link."</a>";
 		echo "<script>$('#successmsg').html('".$htmlsuccess."'); $('#successresp').css('display','block');</script>";

@@ -14,6 +14,7 @@
 
 * **Release 2.3.8** -  December 2026 (_current_)
 
+   * Enhances security during transfers to the Dataverse and Zenodo data repositories.
    * Allows for the inclusion of contacts whose surnames consist of multiple parts, so that the metadata can be deposited into a Dataverse.
    * Allows you to specify which OIDC attribute will be used to test for admin rights, in cases where the SSO layer is active.
 

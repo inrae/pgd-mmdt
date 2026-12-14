@@ -1,37 +1,127 @@
 <?php
 
 //----------------------------
-// Native API Dataverse
+// Zenodo API by Access Token
 //----------------------------
 
-function cmd_api_zenodo($cmd) {
-	global $LOG;
-	if ($LOG) echo "<script>console.log('".addslashes($cmd)."');</script>";
-	$output_js=shell_exec($cmd);
+/**
+* Executes a cURL request to the Zenodo API and returns the decoded JSON. 
+*
+* @param string $url     Full URL
+* @param string $method  GET, POST, PUT, DELETE...
+* @param array  $headers Additional headers (excluding authentication)
+* @param array  $options Additional cURL options (e.g., CURLOPT_POSTFIELDS)
+*/function cmd_api_zenodo($url, $method = 'GET', array $headers = [], array $options = []) {
+	global $LOG, $ZENODO_API_TOKEN;
+
+	$headers[] = 'Authorization: Bearer ' . $ZENODO_API_TOKEN;
+
+	$ch = curl_init($url);
+	curl_setopt_array($ch, [
+		CURLOPT_CUSTOMREQUEST  => $method,
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_HTTPHEADER     => $headers,
+		CURLOPT_FOLLOWLOCATION => true,
+		CURLOPT_CONNECTTIMEOUT => 30,
+		CURLOPT_TIMEOUT        => 300,
+	]);
+	curl_setopt_array($ch, $options);
+
+	if ($LOG) {
+		echo "<script>console.log(" . json_encode("$method $url") . ");</script>";
+	}
+
+	$output_js = curl_exec($ch);
+
+	if ($output_js === false) {
+		$errno = curl_errno($ch);
+		$error = curl_error($ch);
+		curl_close($ch);
+		if ($LOG) {
+			echo "<script>console.log(" . json_encode("cURL error ($errno): $error") . ");</script>";
+		}
+		return ['status' => 'ERROR', 'message' => "cURL error ($errno): $error"];
+	}
+
+	$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+	curl_close($ch);
+
+	if ($LOG) {
+		echo "<script>console.log(" . json_encode("HTTP $http_code : $output_js") . ");</script>";
+	}
+
+	// Some responses (e.g., DELETE) return an empty body with a 2xx code.
+	if ($output_js === '' && $http_code >= 200 && $http_code < 300) {
+		return ['status' => 'OK', 'http_code' => $http_code];
+	}
+
 	$output_arr = json_decode($output_js, true);
+	if ($output_arr === null) {
+		return ['status' => 'ERROR', 'message' => "Non-JSON response (HTTP $http_code)", 'raw' => $output_js];
+	}
 	return $output_arr;
 }
 
-function get_api_zenodo($id='') {
-	global $ZENODO_API_TOKEN, $ZENODO_SERVER_URL;
-	if (strsize($id) > 0)
-		$cmd = 'curl --request GET '.$ZENODO_SERVER_URL.'/api/deposit/depositions/'.$id.'?access_token='.$ZENODO_API_TOKEN;
-	else
-		$cmd = 'curl --request GET '.$ZENODO_SERVER_URL.'/api/deposit/depositions?access_token='.$ZENODO_API_TOKEN;
-	return cmd_api_zenodo($cmd);
+function get_api_zenodo($id = '') {
+	global $ZENODO_SERVER_URL;
+	$url = $ZENODO_SERVER_URL . '/api/deposit/depositions';
+	if (strlen($id) > 0) {
+		$url .= '/' . rawurlencode($id);
+	}
+	return cmd_api_zenodo($url, 'GET');
 }
 
-function send_api_zenodo($content, $mode='POST') {
-	global $ZENODO_API_TOKEN, $ZENODO_SERVER_URL;
-	$content_type = "Content-type:application/json";
-	$cmd='curl -H "'.$content_type.'" -X '.$mode.' --data \''.$content.'\' '.$ZENODO_SERVER_URL.'/api/deposit/depositions?access_token='.$ZENODO_API_TOKEN;
-	return cmd_api_zenodo($cmd);
+/**
+* Creates or updates a repository. 
+* $content: a JSON string (as before) or a PHP array (automatically encoded). 
+* $id: must be provided for a PUT request on an existing repository. 
+*/
+function send_api_zenodo($content, $mode = 'POST', $id = '') {
+	global $ZENODO_SERVER_URL;
+	$url = $ZENODO_SERVER_URL . '/api/deposit/depositions';
+	if (strlen($id) > 0) {
+		$url .= '/' . rawurlencode($id);
+	}
+	if (is_array($content)) {
+		$content = json_encode($content);
+	}
+	return cmd_api_zenodo(
+		$url,
+		$mode,
+		['Content-Type: application/json'],
+		[CURLOPT_POSTFIELDS => $content]
+	);
 }
 
+/**
+* Uploads a file to a repository's "bucket" (streaming PUT). 
+*/
 function send_file_zenodo($bucket_link, $file) {
-	global $ZENODO_API_TOKEN;
-	$cmd='curl --upload-file '.$file.' --request PUT '.$bucket_link.'/'.basename($file).'?access_token='.$ZENODO_API_TOKEN;
-	return cmd_api_zenodo($cmd);
+	if (!is_readable($file)) {
+		return ['status' => 'ERROR', 'message' => "Unreadable file : $file"];
+	}
+
+	$fp = fopen($file, 'rb');
+	if ($fp === false) {
+		return ['status' => 'ERROR', 'message' => "Cannot open $file"];
+	}
+
+	$url = rtrim($bucket_link, '/') . '/' . rawurlencode(basename($file));
+
+	$result = cmd_api_zenodo(
+		$url,
+		'PUT',
+		['Content-Type: application/octet-stream'],
+		[
+			CURLOPT_UPLOAD     => true,
+			CURLOPT_INFILE     => $fp,
+			CURLOPT_INFILESIZE => filesize($file),
+			CURLOPT_TIMEOUT    => 0, // no limit for large files
+		]
+	);
+
+	fclose($fp);
+	return $result;
 }
 
 //----------------------------
@@ -310,7 +400,7 @@ function json2zenodo($metadata, $def, $map, $COMMUNITIES='')
 
 	// Close an object or an array at level 1
 			if (empty($arr2) || $level == 1 && ($arr2[$CA]==$Y || $arr2[$CM]==$Y || strsize($arr2[$CF])==0)) {
-				if ($fieldname !== 'resources' && ($arrname == $arr2[$CT] || $fieldname == $arr2[$CF]))
+				if (!empty($arr2) && $fieldname !== 'resources' && ($arrname == $arr2[$CT] || $fieldname == $arr2[$CF]))
 					break;
 				if ($level_type=='object') {
 					removeComma($jsoncore); 

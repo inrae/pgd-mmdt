@@ -4,46 +4,132 @@
 // Native API Dataverse
 //----------------------------
 
-function cmd_api_dataverse($cmd) {
-	global $LOG;
-	if ($LOG) echo "<script>console.log('".addslashes($cmd)."');</script>";
-	$output_js=shell_exec($cmd);
-	if ($LOG) echo "<script>console.log('".$output_js."');</script>";
+/**
+* Executes a cURL request to the Dataverse API and returns the decoded JSON. 
+*
+* @param string $url     Full URL
+* @param string $method  GET, POST, PUT, DELETE, etc.
+* @param array  $headers Additional headers (excluding the API key)
+* @param mixed  $body    Request body (string, or an array for multipart requests)
+*/
+function cmd_api_dataverse($url, $method = 'GET', array $headers = [], $body = null)
+{
+	global $LOG, $API_TOKEN;
+
+	$ch = curl_init($url);
+
+	$headers[] = 'X-Dataverse-key: ' . $API_TOKEN;
+
+	curl_setopt_array($ch, [
+		CURLOPT_CUSTOMREQUEST  => $method,
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_HTTPHEADER     => $headers,
+		CURLOPT_FOLLOWLOCATION => true,
+		CURLOPT_TIMEOUT        => 300,
+		CURLOPT_CONNECTTIMEOUT => 30,
+	]);
+
+	if ($body !== null) {
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $body);
+	}
+
+	if ($LOG) {
+		echo "<script>console.log(" . json_encode("$method $url") . ");</script>";
+	}
+
+	$output_js = curl_exec($ch);
+
+	if ($output_js === false) {
+		$error = curl_error($ch);
+		$errno = curl_errno($ch);
+		curl_close($ch);
+		if ($LOG) {
+			echo "<script>console.log(" . json_encode("cURL error ($errno): $error") . ");</script>";
+		}
+		return ['status' => 'ERROR', 'message' => "cURL error ($errno): $error"];
+	}
+
+	$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+	curl_close($ch);
+
+	if ($LOG) {
+		echo "<script>console.log(" . json_encode("HTTP $http_code : $output_js") . ");</script>";
+	}
+
 	$output_arr = json_decode($output_js, true);
-// echo "<br><pre>";  print_r($output_arr['data']); echo "</pre><br>";
+	if ($output_arr === null) {
+		return ['status' => 'ERROR', 'message' => "Réponse non JSON (HTTP $http_code)", 'raw' => $output_js];
+	}
 	return $output_arr;
 }
 
-function get_api_dataverse($request) {
-	global $DV_CURL, $DV_API_URL;
-	$cmd = $DV_CURL.' -X GET "'.$DV_API_URL.'/'.$request.'"';
-	return cmd_api_dataverse($cmd);
+/**
+* Send a request to the dataverse and returns the decoded JSON. 
+*/
+function get_api_dataverse($request)
+{
+	global $DV_API_URL;
+	return cmd_api_dataverse($DV_API_URL . '/' . $request, 'GET');
 }
 
-function send_api_dataverse($request, $upload, $mode='POST') {
-	global $DV_CURL, $DV_API_URL;
-	$content_type = "Content-type:application/json";
-	$upload = "--upload-file ".$upload;
-	$cmd=$DV_CURL.' -H "'.$content_type.'" -X '.$mode.' "'.$DV_API_URL.'/'.$request.'" '.$upload;
-	return cmd_api_dataverse($cmd);
+/**
+* Sends a JSON file (equivalent to --upload-file). 
+* $upload: path to a local file containing the JSON. 
+*/
+function send_api_dataverse($request, $upload, $mode = 'POST')
+{
+	global $DV_API_URL;
+
+	$json = file_get_contents($upload);
+	if ($json === false) {
+		return ['status' => 'ERROR', 'message' => "Impossible de lire le fichier $upload"];
+	}
+
+	return cmd_api_dataverse(
+		$DV_API_URL . '/' . $request,
+		$mode,
+		['Content-Type: application/json'],
+		$json
+	);
 }
 
-function send_file_dataverse($id, $file, $description, $tags, $update) {
-	global $DV_CURL, $DV_API_URL;
-	$upload = '-F "file=@'.$file.'"';
-	$annotation = '-F \'jsonData={"description":"'.$description.'","categories":["'.$tags.'"], "restrict":"false"}\'';
-	if ($update)
-		$cmd=$DV_CURL.' -X POST '.$upload.' '.$annotation.' '.$DV_API_URL.'/files/'.$id.'/replace';
-	else
-		$cmd=$DV_CURL.' -X POST '.$upload.' '.$annotation.' '.$DV_API_URL.'/datasets/'.$id.'/add';
-	return cmd_api_dataverse($cmd);
+/**
+* Send a file to the dataverse
+*/
+function send_file_dataverse($id, $file, $description, $tags, $update)
+{
+	global $DV_API_URL;
+
+	if (!is_readable($file)) {
+		return ['status' => 'ERROR', 'message' => "Fichier illisible : $file"];
+	}
+
+	$jsonData = json_encode([
+		'description' => $description,
+		'categories'  => [$tags],
+		'restrict'    => 'false',
+	]);
+
+	$post = [
+		'file'     => new CURLFile($file, mime_content_type($file) ?: 'application/octet-stream', basename($file)),
+		'jsonData' => $jsonData,
+	];
+
+	$url = $update
+		? $DV_API_URL . '/files/' . $id . '/replace'
+		: $DV_API_URL . '/datasets/' . $id . '/add';
+
+	return cmd_api_dataverse($url, 'POST', [], $post);
 }
 
-function privateURL_api_dataverse($id, $get=0) {
-	global $DV_CURL, $DV_API_URL;
-	$op = 'POST'; if ($get>0) $op='GET';
-	$cmd = $DV_CURL.' -X '.$op.' "'.$DV_API_URL.'/datasets/'.$id.'/privateUrl"';
-	return cmd_api_dataverse($cmd);
+/**
+* Create a private URL if not already exists
+*/
+function privateURL_api_dataverse($id, $get = 0)
+{
+	global $DV_API_URL;
+	$op = ($get > 0) ? 'GET' : 'POST';
+	return cmd_api_dataverse($DV_API_URL . '/datasets/' . $id . '/privateUrl', $op);
 }
 
 //----------------------------
