@@ -2,28 +2,82 @@
 
 // === Proxy serving as an ORCID API call ===
 
+/**
+ * Execute une requete cURL et retourne le corps de la reponse (string),
+ * ou null en cas d'echec reseau ou de code HTTP hors 2xx.
+ */
+function orcid_http_request($url, array $headers = [], $post = null) {
+	global $ORCID_MAX_TIME;
+
+	$ch = curl_init($url);
+	curl_setopt_array($ch, [
+		CURLOPT_RETURNTRANSFER => true,
+		CURLOPT_HTTPHEADER     => $headers,
+		CURLOPT_CONNECTTIMEOUT => $ORCID_MAX_TIME,
+		CURLOPT_TIMEOUT        => $ORCID_MAX_TIME,
+	]);
+
+	if ($post !== null) {
+		curl_setopt($ch, CURLOPT_POST, true);
+		curl_setopt($ch, CURLOPT_POSTFIELDS, $post);
+	}
+
+	$output    = curl_exec($ch);
+	$http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+	curl_close($ch);
+
+	if ($output === false || $http_code < 200 || $http_code >= 300) {
+		return null;
+	}
+	return $output;
+}
+
 // Retrieve a Token
 function get_token_orcid() {
-	global $ORCID_OAUTH_URL, $ORCID_CLIENT_ID, $ORCID_MAX_TIME;
+	global $ORCID_OAUTH_URL, $ORCID_CLIENT_ID;
+
 	$ORCID_CLIENT_SECRET = get_apikey('orcid');
 	if (is_null($ORCID_CLIENT_SECRET)) return array();
-	$cmd = 'curl -s -H "Accept: application/json" --max-time '.$ORCID_MAX_TIME.' --data "client_id='.$ORCID_CLIENT_ID.'&client_secret='.$ORCID_CLIENT_SECRET.'&grant_type=client_credentials&scope=/read-public" '.$ORCID_OAUTH_URL.'/token';
-	$output_js=shell_exec($cmd);
+
+	$post = http_build_query([
+		'client_id'     => $ORCID_CLIENT_ID,
+		'client_secret' => $ORCID_CLIENT_SECRET,
+		'grant_type'    => 'client_credentials',
+		'scope'         => '/read-public',
+	]);
+
+	$output_js = orcid_http_request(
+		$ORCID_OAUTH_URL . '/token',
+		['Accept: application/json'],
+		$post
+	);
+	if ($output_js === null) return array();
+
 	$output_arr = json_decode($output_js, true);
-	return $output_arr;
+	return is_array($output_arr) ? $output_arr : array();
 }
 
 // Send an API query
-function get_orcid_query($token, $fn, $gn=null) {
-	global $ORCID_API_URL, $ORCID_MAX_TIME;
+function get_orcid_query($token, $fn, $gn = null) {
+	global $ORCID_API_URL;
+
 	if (is_null($gn))
-		$query  = 'family-name:'.$fn;
+		$q = 'family-name:' . $fn;
 	else
-		$query  = 'given-names:'.$gn.'+AND+family-name:'.$fn;
-	$query .= '&fl=orcid,given-names,family-name,email,current-institution-affiliation-name';
-	# Submit query
-	$cmd = 'curl -s -H "Accept: text/csv" --max-time '.$ORCID_MAX_TIME.' -H "Authorization: Bearer '.$token.'" '.$ORCID_API_URL.'/?q='.$query;
-	return 	csv2json(shell_exec($cmd));
+		$q = 'given-names:' . $gn . ' AND family-name:' . $fn;
+
+	$qs = http_build_query([
+		'q'  => $q,
+		'fl' => 'orcid,given-names,family-name,email,current-institution-affiliation-name',
+	], '', '&', PHP_QUERY_RFC3986);
+
+	$csv = orcid_http_request(
+		$ORCID_API_URL . '/?' . $qs,
+		['Accept: text/csv', 'Authorization: Bearer ' . $token]
+	);
+	if ($csv === null) return '[]';
+
+	return csv2json($csv);
 }
 
 // ORCID API call
@@ -44,14 +98,14 @@ if (isset($_GET['orcid']))
 		$token = $output_arr['access_token'];
 
 		// Query
-		$query=trim($_GET['orcid']);
+		$query = trim($_GET['orcid']);
 
 		// First query : given-names+family-name
 		$json_resp = '[]';
-		if (is_string($query) && preg_match('/,/',$query)) {
-			$req = explode(",", $query);
-			$json_resp = get_orcid_query($token, $req[0],$req[1]);
-			$query = $req[0];
+		if (is_string($query) && strpos($query, ',') !== false) {
+			$req = explode(",", $query, 2);
+			$json_resp = get_orcid_query($token, trim($req[0]), trim($req[1]));
+			$query = trim($req[0]);
 		}
 
 		// Second query : family-name only
@@ -68,5 +122,3 @@ if (isset($_GET['orcid']))
 	echo $json;
 	exit(0);
 }
-
-?>

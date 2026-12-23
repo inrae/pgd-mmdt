@@ -10,8 +10,9 @@ from pathlib import Path
 
 try:
     import requests
+    requests_available = True
 except ImportError as e:
-    pass  # module doesn't exist
+    requests_available = False
 
 ### functions ###
 
@@ -123,8 +124,7 @@ def scan_dir(dir,dico):
                 continue
             if is_valid_json_file(path) is False:
                 continue
-            spec = importlib.util.find_spec('requests')
-            if spec is not None and isJSONValid(path) is False:
+            if requests_available is False or isJSONValid(path) is False:
                 continue
             filename.write("\t{")
             mydata = get_json(path)
