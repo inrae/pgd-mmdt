@@ -2,7 +2,7 @@
 
 # Nom du fichier: home.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2015-2025
+# Copyright: (c) INRAE - 2022-2026
 #
 
 ?>

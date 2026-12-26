@@ -1,5 +1,12 @@
 <?php
 
+# Nom du fichier: save
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2026
+#
+
+include ('inc/functions/auth.inc');
+
 do {
 	if ($USER !== $ADMINGROUP) {
 		$msg = 'ERROR You do not have admin privileges to save !!!';

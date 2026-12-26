@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: convert.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 //----------------------------
 // Zenodo API by Access Token
@@ -59,6 +64,7 @@
 	if ($output_arr === null) {
 		return ['status' => 'ERROR', 'message' => "Non-JSON response (HTTP $http_code)", 'raw' => $output_js];
 	}
+
 	return $output_arr;
 }
 

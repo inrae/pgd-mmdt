@@ -21,5 +21,6 @@ RUN curl -sS https://getcomposer.org/installer | php -- --install-dir=/usr/local
 RUN mkdir /etc/pgd-mmdt && rm -rf /tmp/pear
 
 # Apache configuration : Set header in respect of CORS
-RUN a2enmod headers \
+RUN a2enmod headers rewrite \
+ && sed -i -e "s/AllowOverride None/AllowOverride All/g" /etc/apache2/apache2.conf \
  && sed -ri -e 's/^([ \t]*)(<\/VirtualHost>)/\1\tHeader set Access-Control-Allow-Origin "*"\n\1\2/g' /etc/apache2/sites-available/*.conf

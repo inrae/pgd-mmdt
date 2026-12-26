@@ -1,10 +1,12 @@
 <?php
-#
-# Dictionaries
-#
+
+# Nom du fichier: dictionnary
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2022-2023
-#
+# Copyright: (c) INRAE - 2022-2026
+
+require_once('inc/functions/functions.inc');
+include ('inc/header.inc');
+include ('inc/dictionary/orcid.inc');
 
 $DEBUG = isset($_GET['debug']) ? $_GET['debug'] : 0;
 
@@ -50,7 +52,7 @@ $upload_mode = (strlen($USER) && $USER === $ADMINGROUP) ? 'inline' : 'none';
 	<script  src="<?= $PATH ?>js/typeahead.min.js"></script>
 	<script  src="<?= $PATH ?>js/ror-typeahead.js"></script>
 	<script  src="<?= $PATH ?>js/orcid-typeahead.js"></script>
-	<script  src="<?= $PATH ?>js/edit.js"></script>
+	<script  src="<?= $PATH ?>js/editdico.js"></script>
 
 	<script>history.pushState(null, 'Maggot - Dictionary', 'dictionary');</script>
 	<script type="text/javascript">

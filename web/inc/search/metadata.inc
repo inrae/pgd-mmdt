@@ -1,4 +1,35 @@
 <?php
+#
+# Nom du fichier: metadata.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
+require_once('inc/functions/functions.inc');
+
+// -------------------------------------
+// Export Metadata
+// -------------------------------------
+
+if (isset($_GET['format']) && $_GET['format']==='dataverse') {
+	include ('inc/dataverse/getfields.inc');
+	include ('inc/dataverse/convert.inc');
+}
+
+if (isset($_GET['format']) && $_GET['format']==='jsonld') {
+	include ('inc/schema/schema.inc');
+}
+
+if (isset($_GET['format']) && $_GET['format']==='rdf') {
+	include ('inc/schema/schema.inc');
+}
+
+if (isset($_GET['format']) && $_GET['format']==='zenodo') {
+	include ('inc/zenodo/mapping.inc');
+	include ('inc/zenodo/convert.inc');
+}
+
+include ('inc/header.inc');
 
 $id_metadata=$FUNC;
 
@@ -67,6 +98,16 @@ if (isset($_GET['format']) && strlen($id_metadata)) {
 	exit();
 }
 
+
+// -------------------------------------
+// View Metadata
+// -------------------------------------
+
+include ('inc/search/cvlist.inc');
+
+$NBCOLS=5;
+$MEDIA=0;
+$EMPTY=0;
 
 if (isset($_GET['col'])) {
 	$NBCOLS=min(10,max(3,intval($_GET['col'])));
@@ -236,7 +277,9 @@ do {
 	$my_html = '<table style="width: 100%;"><tr><td><h2 style="font-size: 24px;"><i class="bi bi-list" style="color:grey; font-size: 20px"></i>&nbsp;'.$title.'</h2></td><td align="right" style="width: 600px;"><div class="btn-group btn-group-lg" role="group">';
 
 	$html_sel1='<select style="text-align-last:center; min-width: 200px;" id="export_sel" name="export_sel" class="form-control form-control-sm menu_select export_json" onchange="export_file(\''.$id_metadata.'\',$(this).val());"><option value="0" selected disabled hidden>Metadata export</option><option value="maggot">Maggot JSON Format</option>';
+
 	$html_sel2='<select style="text-align-last:center; min-width: 200px;" id="other_sel" name="other_sel" class="form-control form-control-sm menu_select export_json" onchange="gotoURL2(this.value);"><option value="none" selected disabled hidden>Other Tools</option><option value="'.$PATH.'entry?dataset='.$id_metadata.'">Edit Metadata</option>';
+
 	$html_sel3='<select style="text-align-last:center; min-width: 200px;" id="publish_sel" name="publish_sel" class="form-control form-control-sm menu_select export_json" onchange="gotoURL(this.value);"><option value="none" selected disabled hidden>Publish the datasets</option>';
 
 	if ($export_dataverse && is_file($dataverse_conf) && is_file($mapping_conf)) {
@@ -262,9 +305,12 @@ do {
 		$html_sel2 .= '<option value="'.$id_metadata.'?format=graph">View RDF Graph</option>';
 
 	$my_html .=  $html_sel1.'</select>';
+
 	if ($export_dataverse || $export_zenodo || $export_bloxberg)
 		$my_html .=  '&nbsp;&nbsp;'.$html_sel3.'</select>';
+
 	$my_html .= '&nbsp;&nbsp;'.$html_sel2.'</select></div><div id="waiting" style="display: none; max-width:1000px; margin:auto;"><img src="'.$PATH.'img/throbber.gif" width="100px"></div></td></tr></table><br>';
+
 	echo $my_html;
 
 	// Description of the Dataset
@@ -327,3 +373,5 @@ do {
 
 </div>
 <br><br><br>
+
+<? include ('inc/footer.inc'); ?>

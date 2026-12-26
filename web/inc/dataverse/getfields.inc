@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: getfields.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 // ======================
 // Functions generating the elementary structures of the JSON format of Dataverse

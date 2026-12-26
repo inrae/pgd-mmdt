@@ -3,8 +3,17 @@
 # bloxberg Blockchain implementation 
 #
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2022-2023
+# Copyright: (c) INRAE - 2023
 #
+
+if (!$export_bloxberg) exit();
+
+require_once('inc/functions/functions.inc');
+require_once('inc/convert/convert.inc');
+
+include ('inc/header.inc');
+include ('inc/schema/schema.inc');
+include ('inc/bloxberg/certify.inc');
 
 if (!isset($BC_SERVER_URL)) $BC_SERVER_URL=$bloxberg_urls[0];
 if (!isset($BC_API_TOKEN))  $BC_API_TOKEN=''; //genKEY();
@@ -327,3 +336,5 @@ echo "<script>$('#waiting').css('display','none');</script>";
       nextSibling.innerText = fileName
     });
 </script>
+
+<? include ('inc/footer.inc'); ?>

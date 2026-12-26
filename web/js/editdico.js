@@ -1,3 +1,5 @@
+/*! editdico.js | (c) INRAE D.Jacob */
+
 var newflg = false;
 var editflg = false;
 var prevalues =[];

@@ -1,3 +1,5 @@
+/*! entry.js | (c) INRAE D.Jacob */
+
 function load_file(file)
 {
 	if (file.length <= 0) {

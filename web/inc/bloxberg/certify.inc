@@ -3,7 +3,7 @@
 # bloxberg Blockchain implementation 
 #
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2022-2023
+# Copyright: (c) INRAE - 2023
 #
 
 # --------------------------------------------------------------------------------------------

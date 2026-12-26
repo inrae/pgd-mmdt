@@ -1,18 +1,9 @@
 <?php
-
-$PATH='./';
-$FUNC='';
-
-# PATH_INFO
-
-if (isset($_SERVER['PATH_INFO']) && $_SERVER['PATH_INFO']) {
-	$urloptions = explode("/",$_SERVER['PATH_INFO']);
-	array_shift($urloptions);
-	if (count($urloptions)>0) {
-		$FUNC =  array_shift($urloptions);
-		$PATH='../';
-	}
-}
+#
+# Nom du fichier: header.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 $TITLE = $MAINTITLE;
 
@@ -70,37 +61,39 @@ $HEADMAIN = $HEAD1.'
 	<script src="https://code.jquery.com/ui/1.13.2/jquery-ui.min.js"></script>
 '.$HEAD3.'
 	<!-- JS Maggot -->
-	<script src="'.$PATH.'js/bpsearch.min.js"></script>
 	<script src="'.$PATH.'js/formutils.js"></script>
-	<script src="'.$PATH.'js/bioportal.js"></script>
-	<script src="'.$PATH.'js/skosmos.js"></script>
 	<script src="'.$PATH.'js/typeahead.min.js"></script>
 ';
 
 #------------------------
 
-$infolog ='';
-
-# Authentication information if applicable
+# Get Authentication information
 $DEVJS = '';
 include ('inc/functions/auth.inc');
 
+# Login information
+$infolog = '';
+
+# Authentication information if applicable
 if (! is_null($AUTH_TOKEN)) {
-    $ROLES = '';
-    if (count($AUTH_ROLES)>0) $ROLES = implode(', ',$AUTH_ROLES);
-    $infolog = '<div style="position: absolute; top: -1px; left: 10px;"><font size="-1">
-            <i>&nbsp;<b>'.$AUTH_TOKEN['name']."</b> ( ".$ROLES.' ) - <a href="'.$PATH.'logout">Logout</a></i></font></div>';
-    $infolog .= '<script>'.$DEVJS.'</script>';
+	$ROLES = '';
+	if (count($AUTH_ROLES)>0)
+		$ROLES = implode(', ',$AUTH_ROLES);
+	$infolog = '<div style="position: absolute; top: -1px; left: 10px;"><font size="-1">
+	            <i>&nbsp;<b>'.$AUTH_TOKEN['name']."</b> ( ".$ROLES.' ) - 
+	            <a href="'.$PATH.'logout">Logout</a></i></font></div>';
 }
+
+# Put authentication information in the console 
+if (strlen($DEVJS))
+    $infolog .= '<script>'.$DEVJS.'</script>';
 
 #------------------------
 
 # Minimalist header
 
 $header_open='<div class="entete"><table width="100%"><tr>
-<td align="left"><img src="'.$PATH.'img/maggot-icon.png" height="32" width="35">&nbsp;<a class="entete" href="'.$PATH.'">'.$TITLE.'</a></td>
-<td>&nbsp;</td>
-<td align="right">';
+<td align="left"><img src="'.$PATH.'img/maggot-icon.png" height="32" width="35">&nbsp;<a class="entete" href="'.$PATH.'">'.$TITLE.'</a></td><td>&nbsp;</td><td align="right">';
 
 $header_close='</td></tr></table></div>';
 
@@ -109,28 +102,33 @@ $header_close='</td></tr></table></div>';
 # Header for Home page / Publish data / Dictionaries / bloxberg / ...
 
 $headder_btn_home = '<div class="btn-group btn-group-lg align-to-right" role="group"><i class="bi bi-house" style="color:grey;"></i><a href="'.$PATH.'" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">Home</button></a></div>';
+
 $header_title = $infolog.$header_open.$headder_btn_home.$header_close;
 
 #------------------------
 
 # Header for Entry / Search
 
-if( ! isset( $_GET['extern'] ) && ! $EXTERN ) {
-$menu_com = '<div class="btn-group btn-group-lg align-to-right" role="group">
+if( ! isset( $_GET['extern'] ) && ! $EXTERN )
+{
+	$menu_com = '<div class="btn-group btn-group-lg align-to-right" role="group">
 	<i class="bi bi-filetype-json" style="color:grey;"></i><a href="'.$PATH.'entry" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-input">Metadata input</button></a>&nbsp;&nbsp;&nbsp;
 	<i class="bi bi-search" style="color:grey;"></i><a href="'.$PATH.'search" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-search">Dataset research</button></a>&nbsp;&nbsp;&nbsp;';
-$menu1 = $menu_com . '<i class="bi bi-question-octagon-fill" style="color:grey;"></i><a href="./doc/about" class="search_data">
+
+	$menu1 = $menu_com . '<i class="bi bi-question-octagon-fill" style="color:grey;"></i><a href="./doc/about" class="search_data">
 	<button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">About</button></a>
 	</div>';
-$menu2 = $menu_com . '<i class="bi bi-house" style="color:grey;"></i><a href="'.$PATH.'" class="search_data">
+
+	$menu2 = $menu_com . '<i class="bi bi-house" style="color:grey;"></i><a href="'.$PATH.'" class="search_data">
 	<button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">Home</button></a>
 	</div>';
 }
 
-if( isset( $_GET['extern'] ) || $EXTERN ) {
-$menu1 = $menu2 = '<div class="btn-group btn-group-lg" role="group">
-	<a href="./dataverse" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-search">Publish Dataset</button></a>
-	</div>';
+if( isset( $_GET['extern'] ) || $EXTERN )
+{
+	$menu1 = '<div class="btn-group btn-group-lg align-to-right" role="group"><i class="bi bi-question-octagon-fill" style="color:grey;"></i><a href="./doc/about" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">About</button></a></div>';
+
+	$menu2 = '<div class="btn-group btn-group-lg align-to-right" role="group"><i class="bi bi-house" style="color:grey;"></i><a href="'.$PATH.'" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">Home</button></a></div>';
 }
 
 $header_main = $infolog.$header_open.$menu2.$header_close;
@@ -151,12 +149,16 @@ $header_doc = $header_open.'<div class="btn-group btn-group-lg" role="group">
 
 # Header for Configuration
 
-$header_config = $infolog.$header_open.'<div class="btn-group btn-group-lg" role="group">
+if ($USER == $ADMINGROUP)
+	$header_config = $infolog.$header_open.'<div class="btn-group btn-group-lg" role="group">
 	<i class="bi bi-eye" style="color:grey;"><a href="'.$PATH.'viewconf" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-conv2">View config.</button></a>
 	<i class="bi bi-filetype-json" style="color:grey;"><a href="'.$PATH.'config?terms" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-conv1">Terminlogy</button></a>
 	<i class="bi bi-filetype-md" style="color:grey;"><a href="'.$PATH.'config?docs" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off" name="btn-conv3">Documentation</button></a>
 	<i class="bi bi-question-octagon-fill" style="color:grey;"></i><a href="'.$maggot_doc_url.'configuration/" class="search_data" target="_blank"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">Help</button></a>
 	</div>'.$header_close;
-
+else
+	$header_config = $infolog.$header_open.'<div class="btn-group btn-group-lg" role="group">
+	<i class="bi bi-house" style="color:grey;"></i><a href="'.$PATH.'" class="search_data"><button type="button" class="btn btn-primary" data-toggle="button" aria-pressed="false" autocomplete="off">Home</button></a>
+	</div>'.$header_close;
 
 ?>

@@ -36,12 +36,43 @@ function getBearerToken()
         if (preg_match('/Bearer\s((.*)\.(.*)\.(.*))/', $headers, $matches)) {
             $payload = $matches[3];
             $jsondata = base64_decode($payload);
-			if ($DEV) $GLOBALS['DEVJS'] .=  "console.log(".$jsondata.");";
+            if ($DEV) $GLOBALS['DEVJS'] .=  "console.log(".$jsondata.");";
             $data = json_decode($jsondata, true);
             return $data;
         }
     }
     return null;
+}
+
+/**
+ * Calls the OpenID Connect userinfo endpoint with a Bearer token.
+ * Returns the JSON as output, or null in case of failure.
+ */
+function get_userinfo($access_token, $userinfo_endpoint)
+{
+    $ch = curl_init($userinfo_endpoint);
+    curl_setopt_array($ch, [
+        CURLOPT_HTTPGET        => true,
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_HTTPHEADER     => [
+            'Authorization: Bearer ' . $access_token,
+            'Accept: application/json',
+        ],
+        CURLOPT_CONNECTTIMEOUT => 10,
+        CURLOPT_TIMEOUT        => 30,
+        CURLOPT_FOLLOWLOCATION => false,
+        CURLOPT_SSL_VERIFYPEER => true,
+        CURLOPT_SSL_VERIFYHOST => 2,
+    ]);
+
+    $output    = curl_exec($ch);
+    $http_code = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+    curl_close($ch);
+
+    if ($output === false || $http_code !== 200)
+        return null;
+
+    return $output;
 }
 
 /*
@@ -61,13 +92,17 @@ do {
    $AUTH_TOKEN=getBearerToken();
    if (is_null($AUTH_TOKEN)) {
        $USER = isset($_SERVER['PHP_AUTH_USER']) ? $_SERVER['PHP_AUTH_USER'] : '';
+       if ($DEV) $DEVJS .= "console.log('USER = ".$USER." - ADMINGROUP = ".$ADMINGROUP."');";
        break;
    }
 
    // Get IP Name
    $AUTH_IP_NAME = getHeader('IP_NAME');
-   if (empty($AUTH_IP_NAME)) break;
-
+   if (empty($AUTH_IP_NAME)) {
+       if ($DEV) $DEVJS .= "console.log('No IP_NAME - ADMINGROUP = ".$ADMINGROUP."');";
+       break;
+   }
+   
    // Get Access Token
    $AUTH_ID_TOKEN = getHeader('ID_Token');
    if ($DEV) $DEVJS .= "console.log('".$AUTH_IP_NAME." : ".$AUTH_ID_TOKEN."');";
@@ -95,7 +130,7 @@ do {
           echo "<br>Your account is registred but you must contact the administrator that will assign you a role<br>";
           echo "<br><a href=\"logout\">Logout</a><br><br>";
           echo "</center>";
-		  if ($DEV) echo "<script>".$DEVJS."</script>";
+          if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
       break;
@@ -108,26 +143,22 @@ do {
       $INFOS = $AUTH_IP[$AUTH_IP_NAME];
       if (count($INFOS)<3) break;
 
-      // CURL command
-      $USERINFO_ENDPOINT =  $INFOS[0];
-      $cmd = "curl -X GET -H \"Authorization: Bearer ".$AUTH_ID_TOKEN."\" $USERINFO_ENDPOINT";
-      if ($DEV) $DEVJS .= "console.log('".addslashes($cmd)."');";
-
       // Get Userinfo
-      $output_js=shell_exec($cmd);
+      $USERINFO_ENDPOINT =  $INFOS[0];
+      $output_js = get_userinfo($AUTH_ID_TOKEN, $USERINFO_ENDPOINT);
       if (is_null($output_js) || ! $output_js) {
           echo "<center>";
           echo "<br><img src=\"$PATH"."img/logo2.svg\" width=\"12%\"><br><br>";
           echo "<b>Userinfo Endpoint</b> : $USERINFO_ENDPOINT<br><br>";
           echo "<b>ERROR : Failed to get user information from the IdP</b><br>";
           echo "</center>";
-		  if ($DEV) echo "<script>".$DEVJS."</script>";
+          if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
 
       // In the event that a JWT is returned instead of a JSON object
       if ($output_js[0] !== '{' && preg_match('/^((.*)\.(.*)\.(.*))/', $output_js, $matches))
-		  $output_js = base64_decode($matches[3]);
+          $output_js = base64_decode($matches[3]);
 
       if ($DEV) $DEVJS .= "console.log(".$output_js.");";
 
@@ -149,9 +180,10 @@ do {
           echo "<b>ERROR 403 : Acces refused</b><br>";
           echo "<br>The scope <i>".$INFOS[1]."</i> is not defined in user information returned by the IdP<br>Please, contact the Administrator <br>";
           echo "</center>";
-		  if ($DEV) echo "<script>".$DEVJS."</script>";
+          if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
+
       if (is_array($AUTH_TOKEN[$INFOS[1]])) {
           $AUTH_ROLES = $AUTH_TOKEN[$INFOS[1]];
       } else {
@@ -166,7 +198,7 @@ do {
           echo "<b>HTTP ERROR 403 : Acces refused</b><br>";
           echo "<br>You are not authorised to access to this application.<br>Please, contact the Administrator <br>";
           echo "</center>";
-		  if ($DEV) echo "<script>".$DEVJS."</script>";
+          if ($DEV) echo "<script>".$DEVJS."</script>";
           exit;
       }
 

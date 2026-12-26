@@ -1,4 +1,10 @@
 <?php 
+#
+# Nom du fichier: config_docs.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
 require_once('inc/convert/common.inc');
 
 do

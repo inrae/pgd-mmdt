@@ -1,3 +1,5 @@
+/*! zc-typeahead.js | (c) INRAE D.Jacob */
+
 // Zenodo Communities API with help of Typeahead
 function zcTypeahead () {
 	$('#push .typeahead').typeahead({

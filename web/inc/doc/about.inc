@@ -2,7 +2,7 @@
 
 # Nom du fichier: about.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2015-2025
+# Copyright: (c) INRAE - 2022-2025
 #
 
 // Badges

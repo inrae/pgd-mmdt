@@ -549,7 +549,7 @@ function decrypt_payload(string $payload, string $password)
 */
 function get_apikey(string $name): ?string
 {
-	global $KEYS_FILE, $LOG;
+	global $KEYS_FILE;
 	if (!file_exists($KEYS_FILE)) return null;
 	$raw = file_get_contents($KEYS_FILE);
 	if ($raw === false) return null;
@@ -563,7 +563,6 @@ function get_apikey(string $name): ?string
 	$payload = base64_decode($entry['payload']);
 	$cryptKey = base64_decode($entry['cryptkey']);
 	$apiKey = decrypt_payload($payload, $cryptKey);
-	if ($LOG) echo "<pre>".$payload.' - '.$cryptKey.' - '.$apiKey."</pre>";
 
 	return $apiKey;
 }

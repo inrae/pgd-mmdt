@@ -2,7 +2,7 @@
 
 # Nom du fichier: sendmail.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2015-2024
+# Copyright: (c) INRAE - 2022-2024
 #
 
 use PHPMailer\PHPMailer\PHPMailer;

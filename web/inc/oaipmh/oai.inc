@@ -13,11 +13,17 @@
 # Copyright: (c) INRAE - 2022-2023
 #
 
+if (!$export_oai) exit();
+
+require_once('inc/functions/functions.inc');
+
+$Verb = '';
+
 //----------------------------------------
 // Get metadata 
 //----------------------------------------
 
-function getMetadata ($id_metadata='')
+function get_Metadata ($id_metadata='')
 {
 	global $txtboite, $listboite, $checkboite, $multiboite, $areaboite;
 	
@@ -410,7 +416,7 @@ do
 	if ($Verb == 'ListIdentifiers') {
 		$from = isset($par['from']) ? $par['from'] : $OAI_DATE;
 		$until = isset($par['until']) ? $par['until'] : date("Y-m-d");
-		$records = getMetadata ($id_metadata);
+		$records = get_Metadata ($id_metadata);
 		$LIST = '';
 		if (is_array($records))
 			for ($k=0; $k<count($records); $k++) {
@@ -433,7 +439,7 @@ do
 	if ($Verb == 'ListRecords') {
 		$from = isset($par['from']) ? $par['from'] : $OAI_DATE;
 		$until = isset($par['until']) ? $par['until'] : date("Y-m-d");
-		$records = getMetadata ();
+		$records = get_Metadata ();
 
 		$LIST = '';
 		if (is_array($records)) for ($k=0; $k<count($records); $k++) {
@@ -460,7 +466,7 @@ do
 	if ($Verb == 'GetRecord') {
 		$identifier = isset($PARAM['identifier']) ? $PARAM['identifier'] : '';
 		$id_metadata = preg_match('/^oai:[^:]+::([a-zA-Z0-9_]+)/',$identifier, $matches) ? $matches[1] : '';
-		$records = getMetadata ($id_metadata);
+		$records = get_Metadata ($id_metadata);
 		if (is_array($records))
 			$record = (array)($records[0]);
 		else {

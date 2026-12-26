@@ -1,10 +1,19 @@
-// global variables
-var vartocomplete = [];     // List of information for each variable having an autocomplete entry (type, minlen, status, dictionary)
-var externalDicoList = [];  // Cache for dictionary names already loaded from external dictionary (bioportal, skosmos, ols, ...) 
-var internalDicoList = [];  // Cache for dictionary names already loaded from internal dictionary (cvlist)
-var cvdir ='cvlist';        // Directory of the internal dictionaries
+/*! formutils.js | (c) INRAE D.Jacob */
 
-var Base64={_keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",encode:function(r){var e,t,o,a,h,d,C,c="",f=0;for(r=Base64._utf8_encode(r);f<r.length;)e=r.charCodeAt(f++),t=r.charCodeAt(f++),o=r.charCodeAt(f++),a=e>>2,h=(3&e)<<4|t>>4,d=(15&t)<<2|o>>6,C=63&o,isNaN(t)?d=C=64:isNaN(o)&&(C=64),c=c+this._keyStr.charAt(a)+this._keyStr.charAt(h)+this._keyStr.charAt(d)+this._keyStr.charAt(C);return c},decode:function(r){var e,t,o,a,h,d,C,c="",f=0;for(r=r.replace(/[^A-Za-z0-9\+\/\=]/g,"");f<r.length;)a=this._keyStr.indexOf(r.charAt(f++)),h=this._keyStr.indexOf(r.charAt(f++)),d=this._keyStr.indexOf(r.charAt(f++)),C=this._keyStr.indexOf(r.charAt(f++)),e=a<<2|h>>4,t=(15&h)<<4|d>>2,o=(3&d)<<6|C,c+=String.fromCharCode(e),64!=d&&(c+=String.fromCharCode(t)),64!=C&&(c+=String.fromCharCode(o));return Base64._utf8_decode(c)},_utf8_encode:function(r){r=r.replace(/\r\n/g,"\n");for(var e="",t=0;t<r.length;t++){var o=r.charCodeAt(t);o<128?e+=String.fromCharCode(o):o>127&&o<2048?(e+=String.fromCharCode(o>>6|192),e+=String.fromCharCode(63&o|128)):(e+=String.fromCharCode(o>>12|224),e+=String.fromCharCode(o>>6&63|128),e+=String.fromCharCode(63&o|128))}return e},_utf8_decode:function(r){for(var e="",t=0,o=c1=c2=0;t<r.length;)(o=r.charCodeAt(t))<128?(e+=String.fromCharCode(o),t++):o>191&&o<224?(e+=String.fromCharCode((31&o)<<6|63&(c2=r.charCodeAt(t+1))),t+=2):(e+=String.fromCharCode((15&o)<<12|(63&(c2=r.charCodeAt(t+1)))<<6|63&(c3=r.charCodeAt(t+2))),t+=3);return e}};
+// List of information for each variable having an autocomplete entry (type, minlen, status, dictionary)
+var vartocomplete = [];
+
+// Cache for dictionary names already loaded from external dictionary (bioportal, skosmos, ols, ...)
+var externalDicoList = [];
+
+// Cache for dictionary names already loaded from internal dictionary (cvlist)
+var internalDicoList = [];
+
+// Directory of the internal dictionaries
+var cvdir ='cvlist';
+
+// Base64 - encode / decode
+var Base64={_keyStr:"ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",encode:function(r){var e,t,o,a,h,d,C,c="",f=0;for(r=Base64._utf8_encode(r);f<r.length;)e=r.charCodeAt(f++),t=r.charCodeAt(f++),o=r.charCodeAt(f++),a=e>>2,h=(3&e)<<4|t>>4,d=(15&t)<<2|o>>6,C=63&o,isNaN(t)?d=C=64:isNaN(o)&&(C=64),c=c+this._keyStr.charAt(a)+this._keyStr.charAt(h)+this._keyStr.charAt(d)+this._keyStr.charAt(C);return c},_utf8_encode:function(r){r=r.replace(/\r\n/g,"\n");for(var e="",t=0;t<r.length;t++){var o=r.charCodeAt(t);o<128?e+=String.fromCharCode(o):o>127&&o<2048?(e+=String.fromCharCode(o>>6|192),e+=String.fromCharCode(63&o|128)):(e+=String.fromCharCode(o>>12|224),e+=String.fromCharCode(o>>6&63|128),e+=String.fromCharCode(63&o|128))}return e},decode:function(r){var e,t,o,a,h,d,C,c="",f=0;for(r=r.replace(/[^A-Za-z0-9\+\/\=]/g,"");f<r.length;)a=this._keyStr.indexOf(r.charAt(f++)),h=this._keyStr.indexOf(r.charAt(f++)),d=this._keyStr.indexOf(r.charAt(f++)),C=this._keyStr.indexOf(r.charAt(f++)),e=a<<2|h>>4,t=(15&h)<<4|d>>2,o=(3&d)<<6|C,c+=String.fromCharCode(e),64!=d&&(c+=String.fromCharCode(t)),64!=C&&(c+=String.fromCharCode(o));return Base64._utf8_decode(c)},_utf8_decode:function(r){for(var e="",t=0,o=c1=c2=0;t<r.length;)(o=r.charCodeAt(t))<128?(e+=String.fromCharCode(o),t++):o>191&&o<224?(e+=String.fromCharCode((31&o)<<6|63&(c2=r.charCodeAt(t+1))),t+=2):(e+=String.fromCharCode((15&o)<<12|(63&(c2=r.charCodeAt(t+1)))<<6|63&(c3=r.charCodeAt(t+2))),t+=3);return e}};
 
 // Icon for mandatory field
 var mandatory ='&nbsp;<i class="bi-asterisk" style="color:#db0d0d; font-size: 13px"></i>';
@@ -14,7 +23,8 @@ function htmlHelpIcon(item) {
 	return '&nbsp;<a href="doc/meta#'+encodeURI(item)+'" target="doc"><i class="bi-question-octagon-fill" style="color:#1b82c1; font-size: 12px" onmouseover="$(this).css(\'font-size\',\'18px\');" onmouseleave="$(this).css(\'font-size\',\'12px\');"></i></a>'
 }
 
-// Shrink the item list if greater than len characters. The item list must be a string (str) with the colon character as separator.
+// Shrink the item list if greater than len characters.
+// The item list must be a string (str) with the colon character as separator.
 function shrink_ontolist(str, len) {
 	str_shrinked=str
 	if (str.length>len) {
@@ -291,38 +301,6 @@ function escape_quote(elm) {
 	$(elm).val(result);
 }
 
-// Put the selected term from Bioportal results into the corresponding input box
-function get_term_from_bpbox (bpinput) {
-	var box = $(bpinput).attr('name');
-	var selterm = $("input[name="+box+"]").val();
-	if (selterm.match(/\(/)) selterm = selterm.substring(0,selterm.match(/\(/)['index']-1)
-	var terms = $('#'+box+'-sel' ).val();
-	if (terms.length>0) terms=terms.split( /,\s*/ ); else terms=[];
-	terms.push( selterm ); 
-	$('#'+box+'-sel').val(terms.join(', '));
-	$("input[name="+box+"]").focus().val('');
-}
-
-// dock the results box to the input box
-function dock_results_box() {
-	do {
-		var $focused = $(':focus');
-		var className = $focused.attr('class');
-		if (typeof className === "undefined") continue; // focused element must have a class
-		if ($focused.scrollParent().css('overflow-y') !== 'scroll' ) continue; // focused element must have a scrollable parent
-		if ($focused.scrollParent().attr('id') !== "fields") continue; // the scrollable parent must have the id 'fields'
-		var bpok=false
-		for(i=0; i<bioportal_sites.length; i++)
-			if (className.match(new RegExp('^'+bioportal_sites[i].BP_matchString,'g'))) { bpok=true; break }
-		if(!bpok) continue;  // the first class must correspond to a bioportal one
-		var evt=0; $.each( $._data($focused.scrollParent().get(0),'events'), function(i,o) { if (i==='scroll') evt=1; })
-		if (!evt) $focused.scrollParent().on('scroll', function(event){ dock_results_box(); }); // handle scroll event on the scrollable parent
-		$result = $('.ac_results.'+$focused.attr('name'))
-		if ( $result.css('display') !== 'block' ) continue; // the bioportal result box must be displayed
-		$result.css('top', ($focused.offset().top+33)+'px')
-	} while(false);
-}
-
 function insert_multiboite (identif_boite, req=false)
 {
 	var asterisk='';
@@ -337,13 +315,6 @@ function insert_multiboite (identif_boite, req=false)
 		var nameList = multiboite[identif_boite]['autocomplete'];
 		var msg = 'Warning: You should use the box below to search for terms by autocompletion. Anyway take care to separate each term with a comma followed by a space.';
 		var bponto='', ac='', dico=''; cl=''; ws='';
-		for(i=0; i<bioportal_sites.length; i++)  {
-			if (nameList !== bioportal_sites[i].BP_NAME) continue
-			if (DEBUG) console.log('multiselect: '+identif_boite+' autocomplete by '+bioportal_sites[i].BP_NAME+':'+multiboite[identif_boite]['onto'])
-			onto='all'; if (multiboite[identif_boite].hasOwnProperty('onto')) { onto=multiboite[identif_boite]['onto']; onto=onto.split(':').join(','); }
-			bponto=bioportal_sites[i].BP_matchString+'-'+onto+'-name ';
-			break
-		}
 		if (bponto == '' && nameList == 'typeahead') {
 			ws = multiboite[identif_boite]['ws']
 			wstypeahead = ws+'_'+nameList

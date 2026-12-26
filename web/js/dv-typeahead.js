@@ -1,3 +1,5 @@
+/*! dv-typeahead.js | (c) INRAE D.Jacob */
+
 // Dataverse Search API with help of Typeahead
 function dvTypeahead () {
 	$('#push .typeahead').typeahead({

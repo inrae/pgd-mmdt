@@ -1,4 +1,13 @@
 <?php
+#
+# Nom du fichier: entry.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
+include ('inc/header.inc');
+include ('inc/functions/functions.inc');
+include ('inc/entry/ontoportal.inc');
 
 $dataset = '';
 if (isset($_GET['dataset'])) $dataset = $_GET['dataset'];
@@ -78,7 +87,6 @@ $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;
 
 	function final_loading() {
 		if (DEBUG) console.log('--- BEGIN final_loading ...')
-		bioportal_setup();
 		active_autocomplete()
 		$('#loadmessage').css('display','none');
 		if (DEBUG) console.log('--- END final_loading ...')
@@ -255,16 +263,6 @@ $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;
 		// Enable AutoComplete Update
 		active_update_autocomplete();
 
-		// Handling the 'autocomplete_selected' event of the 'Bioportal' widget
-		// so that the selected term can be put into the corresponding input box
-		$(document).on( "autocomplete_selected", function(event, params) {
-			get_term_from_bpbox(params.input);
-		});
-
-		// Handling the 'show_results' event of the 'Bioportal' widget
-		// so that the results box is docked to the corresponding input box when displayed
-		$(document).on('show_results', function(event){ dock_results_box(); });
-
 		if (horiztabs) {
 			$( "#tabs" ).tabs().removeClass( "ui-corner-left" );
 		} else {
@@ -391,3 +389,5 @@ $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;
 		console.log('SENDMAIL is enabled');
 	}
 </script>
+
+<? include ('inc/footer.inc'); ?>

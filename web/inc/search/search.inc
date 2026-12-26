@@ -1,3 +1,13 @@
+<?php 
+#
+# Nom du fichier: search.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+include ('inc/header.inc');
+
+?>
+
 <!DOCTYPE html>
 <!-
   Copyright: (c) INRAE - 2022-2023
@@ -109,16 +119,6 @@
 		// Enable AutoComplete Update
 		active_update_autocomplete();
 
-		// Handling the 'autocomplete_selected' event of the 'Bioportal' widget
-		// so that the selected term can be put into the corresponding input box
-		$(document).on( "autocomplete_selected", function(event, params) {
-			get_term_from_bpbox(params.input);
-		});
-
-		// Handling the 'show_results' event of the 'Bioportal' widget
-		// so that the results box is docked to the corresponding input box when displayed
-		$(document).on('show_results', function(event){ dock_results_box(); });
-
 		// Init array for sorting short view
 		signsort = Array(shortview.length).fill(1);
 
@@ -210,7 +210,6 @@
 
 	function final_loading(){
 		if (DEBUG) console.log('--- BEGIN final_loading ...')
-		bioportal_setup();
 		active_autocomplete()
 		$('#loadmessage').css('display','none');
 		if (DEBUG) console.log('--- END final_loading ...')
@@ -242,3 +241,5 @@
 	})
 
 </script>
+
+<? include ('inc/footer.inc'); ?>

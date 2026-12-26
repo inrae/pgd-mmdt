@@ -6,6 +6,15 @@
 # Copyright: (c) INRAE - 2022-2026
 #
 
+require_once('inc/functions/functions.inc');
+require_once('inc/convert/convtools.inc');
+
+if (! $export_dataverse) exit();
+
+include ('inc/header.inc');
+include ('inc/dataverse/getfields.inc');
+include ('inc/dataverse/convert.inc');
+
 $DEBUG = isset($_GET['debug']) ? $_GET['debug'] : 0;
 
 if (!isset($SERVER_URL)) $SERVER_URL=$dataverse_urls[0];
@@ -449,3 +458,5 @@ do
 </script>
 
 <br>
+
+<? include ('inc/footer.inc'); ?>

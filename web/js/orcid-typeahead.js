@@ -1,3 +1,5 @@
+/*! orcid-typeahead.js | (c) INRAE D.Jacob */
+
 // ORCID API with help of Typeahead
 // See https://info.orcid.org/documentation/api-tutorials/api-tutorial-searching-the-orcid-registry/
 

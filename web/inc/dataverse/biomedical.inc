@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: biomedical.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 // Retrieve all CVs from the "biomedical" block
 function get_biomedicalCV ()

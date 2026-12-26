@@ -1,6 +1,6 @@
 <?php
 
-# Nom du fichier: convert.inc
+# Nom du fichier: convtools.inc
 # Auteur(s): D.JACOB 
 # Copyright: (c) INRAE - 2023-2025
 #

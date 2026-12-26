@@ -1,11 +1,9 @@
 <?php
 
-# Nom du fichier: search
+# Nom du fichier: check.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2015-2021
+# Copyright: (c) INRAE - 2022-2026
 #
-# Loading config file
-require_once('inc/config/config.inc');
 include ('inc/functions/functions.inc');
 
 # DEV mode can't be set externally

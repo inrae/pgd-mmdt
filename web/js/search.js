@@ -1,3 +1,5 @@
+/*! search.js | (c) INRAE D.Jacob */
+
 function sendData(type=1, _field_='title', _sortby_=1)
 {
 	var XHR = new XMLHttpRequest();

@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: orcid.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2026
+#
 
 // === Proxy serving as an ORCID API call ===
 

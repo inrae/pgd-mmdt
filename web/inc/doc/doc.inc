@@ -1,40 +1,24 @@
-<!DOCTYPE html>
-<html lang="en" >
-
-<head>
-    <title>Maggot - Metadata Documentation</title>
-	<?= $HEAD ?>
-    <link rel="stylesheet" href="<?= $PATH ?>css/doc.css">
-</head>
-
-<body>
-
-<body style="zoom: <? echo $ZOOMWP ?>">
-
-<?= $header_doc ?>
-<br><br>
-
-<section>
-<div id="core" style="inline-size: 92%; overflow-wrap: break-word; text-align: justify;">
-
 <?php
 
-$parser = new ParsedownExtra();
-echo preg_replace('/<h2>([^<]+)<\/h2>/', '<a name="\1"></a><h2>\1</h2>',
-     preg_replace('/<h3>([^<]+)<\/h3>/', '<a name="\1"></a><h3>\1</h3>',
-     str_replace('<p>.</p>','<br>', 
-     preg_replace('/<a(.*?)href="([^"]+)"(.*?)>/i','<a$1href="$2"$3 target="_blank">',
-     str_replace('>@',' target="_blank">',
-            $parser->text(file_get_contents($meta_file))
-     )))));
-#     str_replace('>http',' target="_blank">http',
+# Nom du fichier: doc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+# Loading config file
+
+$meta_file='docs/doc.md';
+
+include ('inc/parsedown/Parsedown.inc');
+include ('inc/parsedown/ParsedownExtra.inc');
+
+include ('inc/header.inc');
+
+if ($FUNC=='about' || isset($_GET['about'])) {
+	include ('inc/doc/about.inc');
+} elseif ($FUNC=='meta' || isset($_GET['meta'])) {
+	include ('inc/doc/meta.inc');
+}
+
+include ('inc/footer.inc');
+
 ?>
-
-</div>
-</section>
-
-<br/>
-
-<script>
-    $("[name='btn-doc']").removeClass('btn-primary');  $("[name='btn-doc']").addClass('menu-select');
-</script>

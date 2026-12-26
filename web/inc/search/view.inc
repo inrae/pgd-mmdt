@@ -1,4 +1,11 @@
 <?php
+#
+# Nom du fichier: view.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
+require_once('inc/functions/functions.inc');
 
 function html_cond($key,$val) {
 	$skey = str_replace('_',' ',$key);

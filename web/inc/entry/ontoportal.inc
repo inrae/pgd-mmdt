@@ -1,4 +1,10 @@
 <?php
+#
+# Nom du fichier: ontoportal.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
+
 // OntoPortal API call
 if (isset($_GET['onto']))
 {
@@ -24,7 +30,10 @@ if (isset($_GET['onto']))
 
 	header('Content-Type: application/json; charset=utf-8');
 
-
+	if (!isset($_GET['q'])) {
+		echo json_encode([], JSON_UNESCAPED_UNICODE);
+		exit(0);
+	}
 	// --- Input validation ---
 
 	if (strlen($API_URL)==0) {
@@ -65,7 +74,7 @@ if (isset($_GET['onto']))
 	
 	if ($body === false || $code !== 200) fail(502);
 
-	if ($_GET['origapi']) {
+	if (isset($_GET['origapi']) && $_GET['origapi']) {
 		echo $body;
 		exit(0);
 	}
@@ -78,6 +87,7 @@ if (isset($_GET['onto']))
 			'ontology' => basename($el['links']['ontology'] ?? ''),
 		];
 	}
+	if ($LOG) { echo "\n"; print_r($out); echo "\n"; }
 
 	// Short browser cache: limits repeated requests
 	header('Cache-Control: public, max-age=300');

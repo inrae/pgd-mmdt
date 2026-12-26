@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: config.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 session_start([ 'cookie_lifetime' => 3600,  'gc_maxlifetime' => 3600]);
 
@@ -63,9 +68,10 @@ if (file_exists('./conf/VERSION')) $VERSION = file_get_contents('./conf/VERSION'
 $url_schema = $APPURL.'/conf/maggot-schema.json';
 
 // Dataverse URL
-$dataverse_urls = array('https://demo.recherche.data.gouv.fr',
-                        'https://data-preproduction.inrae.fr',
-                        'https://entrepot.recherche.data.gouv.fr');
+$dataverse_urls = array(
+   'https://entrepot.recherche.data.gouv.fr',
+   'https://demo.recherche.data.gouv.fr'
+);
 $SERVER_URL='https://entrepot.recherche.data.gouv.fr';
 $DV_API = '/api/v1/search';
 $DV_LICENSE_ETALAB = 1;
@@ -73,9 +79,10 @@ $PARENT='';
 
 
 // Zenodo URLs
-$zenodo_urls = array('https://zenodo.org',
-                     'https://zenodo-rdm-qa.web.cern.ch');
-
+$zenodo_urls = array(
+   'https://zenodo.org',
+   'https://zenodo-rdm-qa.web.cern.ch'
+);
 $ZENODO_SERVER_URL='https://zenodo.org';
 $ZC_API = '/api/communities/';
 $ZENODO_API_TOKEN='';

@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: config_terms.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 require_once('inc/convert/common.inc'); 
 require_once('inc/convert/features.inc'); 

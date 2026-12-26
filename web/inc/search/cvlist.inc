@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: cvlist.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2026
+#
 
 // If the field value belongs to one of the user-defined lists, then returns a modified
 // (more relevant value) or increased (URL link) value; Otherwise returns the value unchanged.

@@ -2,7 +2,7 @@
 
 # Nom du fichier: commonn.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2023-2025
+# Copyright: (c) INRAE - 2023-2026
 #
 
 // Test if Admin rights

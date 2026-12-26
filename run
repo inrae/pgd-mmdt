@@ -94,6 +94,7 @@ case "$CMD" in
         done
         sudo docker volume rm $MONGO_VOL 1>/dev/null 2>/dev/null
         sudo rm -f $MYDIR/web/tmp/*
+        sudo rm -f $MYDIR/web/.htaccess
         [ $? -eq 0 ] && echo OK
         ;;
    fullstart)

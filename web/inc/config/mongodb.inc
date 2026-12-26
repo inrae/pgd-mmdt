@@ -1,4 +1,9 @@
 <?php
+#
+# Nom du fichier: mongodb.inc
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2024
+#
 
 #------------------------
 // Mongo DB

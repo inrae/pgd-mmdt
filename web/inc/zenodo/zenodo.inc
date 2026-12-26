@@ -7,6 +7,15 @@
 # Copyright: (c) INRAE - 2022-2023
 #
 
+if (!$export_zenodo) exit();
+
+require_once('inc/functions/functions.inc');
+require_once('inc/convert/convtools.inc');
+
+include ('inc/header.inc');
+include ('inc/zenodo/mapping.inc');
+include ('inc/zenodo/convert.inc');
+
 $DEBUG = isset($_GET['debug']) ? $_GET['debug'] : 0;
 
 if (!isset($ZENODO_SERVER_URL))  $ZENODO_SERVER_URL=$zenodo_urls[0];
@@ -380,8 +389,7 @@ do
 		$bucket_link = $output_arr['links']['bucket'];
 		$record_id = $output_arr['record_id'];
 		$astyle = 'color: #2b5165; text-decoration: none;';
-		// $link = $output_arr['links']['html'];
-		$link = $ZENODO_SERVER_URL.'/uploads/'.$record_id;
+		$link = str_replace('deposit','uploads',$output_arr['links']['html']);
 		$htmlsuccess="SUCCESS: The dataset ".$ds." has been created with success with the record ID: ".$record_id;
 		$htmlsuccess .= "<br>The corresponding URL is <a style=\"".$astyle."\" href=\"".$link."\" target=\"_blank\">".$link."</a>";
 		echo "<script>$('#successmsg').html('".$htmlsuccess."'); $('#successresp').css('display','block');</script>";
@@ -427,3 +435,5 @@ do
 </script>
 
 <br>
+
+<? include ('inc/footer.inc'); ?>

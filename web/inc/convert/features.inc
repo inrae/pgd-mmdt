@@ -2,7 +2,7 @@
 
 # Nom du fichier: features.inc
 # Auteur(s): D.JACOB 
-# Copyright: (c) INRAE - 2023-2025
+# Copyright: (c) INRAE - 2023-2026
 #
 
 # Get the HTML feature form depending on the field type

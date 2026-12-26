@@ -5,6 +5,12 @@
 # Copyright: (c) INRAE - 2024
 #
 
+
+if (!$PRIVATE_ACCESS) exit();
+
+require_once('inc/functions/functions.inc');
+include ('inc/header.inc');
+
 $ID = genKEY();
 $crypt_url = 'tmp/'.$ID.'.txt';
 $key = isset($_POST['key']) ? $_POST['key'] : '';
@@ -116,3 +122,4 @@ do {
 </section>
 <br>
 
+<? include ('inc/footer.inc'); ?>
