@@ -2,7 +2,7 @@
 
 [![bio.tools](https://img.shields.io/badge/bio.tools-maggot-orange)](https://bio.tools/maggot)
 [![HAL INRAE](https://img.shields.io/badge/HAL%20INRAE-04873759-green)](https://hal.inrae.fr/hal-04873759)
-[![GitHub release](https://img.shields.io/badge/release-2.3-blue)](https://github.com/inrae/pgd-mmdt/releases/tag/2.3)
+[![GitHub release](https://img.shields.io/badge/release-2.4-blue)](https://github.com/inrae/pgd-mmdt/releases/tag/2.4)
 
 ### Metadata Management Tool for Data Storage Spaces
 
@@ -14,9 +14,10 @@
 
 ### Funded by:
 
-* INRAE UR BIA-BIBS, Biopolymères Interactions Assemblages
-* INRAE, UR BIA, plate-forme BIBS
+* INRAE UMR BFP, Biologie du Fruit et Pathologie
 * INRAE UMR BIOGECO, Biodiversité Gènes et Communautés
+* INRAE UR BIA-BIBS, Biopolymères Interactions Assemblages
+* INRAE UR BIA, plate-forme BIBS
 
 ### License
 

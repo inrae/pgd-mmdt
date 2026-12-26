@@ -22,6 +22,19 @@ SERVICE=maggot.service  # Service name - see ./etc/maggot.service
 
 GITREPOS=https://github.com/inrae/${REPOS}.git
 
+PULL=0                 # By default, no new Docker images are retrieved.
+
+# Get Cmd line arguments depending on options
+nopt=0
+while getopts p opt
+do
+       case $opt in
+       p) PULL=1
+          nopt=$(expr $nopt + 1)
+          ;;
+       esac
+done
+
 (
   cd $ROOTDIR
   # Stop APP
@@ -90,6 +103,9 @@ GITREPOS=https://github.com/inrae/${REPOS}.git
      # Delete the .git directory
      ( cd $APP; sudo rm -rf ./.git )
      ( cd $APP; sudo rm -f .gitignore AUTHORS codemeta.json LICENSE README.md CHANGES.md )
+
+     # If it is necessary to pull new Docker images
+     [ $PULL -eq 1 ] && sh ./run pull
 
      # Restart APP
      [ $SYSTEMCTL -eq 0 ] && ( cd $APP; sudo sh ./run fullstart )

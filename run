@@ -114,6 +114,9 @@ case "$CMD" in
         sudo docker image tag $DOCKERACCOUNT/maggot-scan $SCAN_IMAGE
         sudo docker pull $DOCKERACCOUNT/maggot-web:latest;
         sudo docker image tag $DOCKERACCOUNT/maggot-web $WEB_IMAGE
+        LIST=$(sudo docker images | grep -E "<none>" | awk '{ print $3 }')
+        N=$(echo $LIST | wc -w | tr -d "\n")
+        [ $N -gt 0 ] && for i in $LIST; do sudo docker rmi -f $i; done
         ;;
    build)
         ( cd $MYDIR/docker/db; sudo docker build -t $DB_IMAGE . )
