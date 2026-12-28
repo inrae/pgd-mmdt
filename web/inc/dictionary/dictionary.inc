@@ -177,7 +177,7 @@ do {
 	// thead
 	$var1=$var2=$var3=$var4=''; $sep='';
 	$html_thread = '<thead class="thread-light"><tr>';
-	$url = basename($_SERVER['SCRIPT_NAME']).'?debug='.$DEBUG.'&dico='.$DICOSEL.'&sort=';
+	$url = 'dictionary?debug='.$DEBUG.'&dico='.$DICOSEL.'&sort=';
 
 	$cnt=0;
 	foreach($format as $line) {

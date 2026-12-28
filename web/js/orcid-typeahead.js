@@ -14,8 +14,8 @@ function orcidTypeahead ()
 		highlight: true
 	},
 	{
-		limitget: 50,
-		limitview : 50,
+		limitget: 99,
+		limitview : 99,
 		async: true,
 		name: 'orcid-search',
 		source: function (query, processSync, processAsync) {
