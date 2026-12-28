@@ -6,12 +6,11 @@
 # Copyright: (c) INRAE - 2022-2026
 #
 
+if (! $export_dataverse) exit();
+
 require_once('inc/functions/functions.inc');
 require_once('inc/convert/convtools.inc');
 
-if (! $export_dataverse) exit();
-
-include ('inc/header.inc');
 include ('inc/dataverse/getfields.inc');
 include ('inc/dataverse/convert.inc');
 
@@ -66,6 +65,8 @@ if ($ret>0) {
 		$options_dataset .= '<option value="'.$value['title'].'" '.$selected.'>'.$value[$maggot_fulltitle].'</option>';
 	}
 }
+
+include ('inc/header.inc');
 
 ?>
 

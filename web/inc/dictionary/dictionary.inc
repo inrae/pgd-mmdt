@@ -5,7 +5,7 @@
 # Copyright: (c) INRAE - 2022-2026
 
 require_once('inc/functions/functions.inc');
-include ('inc/header.inc');
+
 include ('inc/dictionary/orcid.inc');
 
 $DEBUG = isset($_GET['debug']) ? $_GET['debug'] : 0;
@@ -37,6 +37,8 @@ if ($handle = opendir($cvdir)) {
 }
 
 $upload_mode = (strlen($USER) && $USER === $ADMINGROUP) ? 'inline' : 'none';
+
+include ('inc/header.inc');
 
 ?>
 
@@ -177,7 +179,7 @@ do {
 	// thead
 	$var1=$var2=$var3=$var4=''; $sep='';
 	$html_thread = '<thead class="thread-light"><tr>';
-	$url = 'dictionary?debug='.$DEBUG.'&dico='.$DICOSEL.'&sort=';
+	$url = $ROUTE.'?debug='.$DEBUG.'&dico='.$DICOSEL.'&sort=';
 
 	$cnt=0;
 	foreach($format as $line) {

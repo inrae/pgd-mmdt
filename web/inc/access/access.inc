@@ -9,7 +9,6 @@
 if (!$PRIVATE_ACCESS) exit();
 
 require_once('inc/functions/functions.inc');
-include ('inc/header.inc');
 
 $ID = genKEY();
 $crypt_url = 'tmp/'.$ID.'.txt';
@@ -56,6 +55,8 @@ do {
 	}
 
 } while(0);
+
+include ('inc/header.inc');
 
 ?>
 

@@ -5,7 +5,6 @@
 # Copyright: (c) INRAE - 2022-2026
 #
 
-include ('inc/header.inc');
 include ('inc/functions/functions.inc');
 include ('inc/entry/ontoportal.inc');
 
@@ -32,6 +31,8 @@ if ($ret>0) {
 }
 
 $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;
+
+include ('inc/header.inc');
 
 ?>
 

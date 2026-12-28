@@ -12,7 +12,6 @@ if (!$export_zenodo) exit();
 require_once('inc/functions/functions.inc');
 require_once('inc/convert/convtools.inc');
 
-include ('inc/header.inc');
 include ('inc/zenodo/mapping.inc');
 include ('inc/zenodo/convert.inc');
 
@@ -64,6 +63,8 @@ if ($ret>0) {
 		$options_dataset .= '<option value="'.$value['title'].'" '.$selected.'>'.$value[$maggot_fulltitle].'</option>';
 	}
 }
+
+include ('inc/header.inc');
 
 ?>
 

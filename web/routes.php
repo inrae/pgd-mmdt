@@ -26,7 +26,7 @@ if ($base !== '' && str_starts_with($path, $base)) {
 
 // Breakdown: the first segment is the route; the subsequent segments are parameters.
 $urloptions = explode('/', trim($path, '/'));
-$route = array_shift($urloptions);
+$ROUTE = array_shift($urloptions);
 
 # Path info
 if (count($urloptions)>0) {
@@ -34,8 +34,8 @@ if (count($urloptions)>0) {
 	$FUNC =  array_shift($urloptions);  # Second element in the URL path
 }
 
-if (isset($routes[$route])) {
-    require __DIR__ . '/' . $routes[$route];
+if (isset($routes[$ROUTE])) {
+    require __DIR__ . '/' . $routes[$ROUTE];
 } else {
     http_response_code(404);
     echo '404 - Page not found';
