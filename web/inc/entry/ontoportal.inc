@@ -10,18 +10,6 @@ if (isset($_GET['onto']))
 {
 	$portal = $_GET['onto'];
 
-	switch($portal) {
-		case 'bioportal';
-			$API_URL = 'https://data.bioontology.org/search';
-			break;
-		case 'agroportal';
-			$API_URL = 'https://data.agroportal.eu/search';
-			break;
-		default;
-			$API_URL = '';
-			break;
-	}
-
 	function fail(int $code): never {
 		http_response_code($code);
 		echo '[]';
@@ -34,8 +22,10 @@ if (isset($_GET['onto']))
 		echo json_encode([], JSON_UNESCAPED_UNICODE);
 		exit(0);
 	}
+
 	// --- Input validation ---
 
+	$API_URL = isset($ONTOPORTAL[$portal]) ? $ONTOPORTAL[$portal] : '';
 	if (strlen($API_URL)==0) {
 		echo json_encode([], JSON_UNESCAPED_UNICODE);
 		exit(0);

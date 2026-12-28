@@ -21,9 +21,6 @@ $YEAR='2022-'.date("Y");
 // Zoom out webpage
 $ZOOMWP = '90%';
 
-// Add a media type for each resource
-$RESMEDIA=1;
-
 // Online Configuration 
 $CONFIGURATION=1;
 
@@ -43,46 +40,43 @@ $TITLE = 'Metadata management ';
 $TITLE .= ( isset( $_GET['extern'] ) || $EXTERN ) ? 'for Datasets' : 'within storage spaces';
 $MAINTITLE =$TITLE;
 
-// File Browser
-$FILEBROWSER=0;
-$URL_FILEBROWSER='/fb/';
-
-// Link to a FAIR website
-$FAIRLINK=1;
-$URL_FAIR="https://scholar.harvard.edu/files/mercecrosas/files/fairdata-dataverse-mercecrosas.pdf";
-
-#------------------------
-
 // Get the URL of the application
 $APPURL = 'http://localhost/maggot';
 if (file_exists('conf/HOST')) $APPURL=str_replace("\n", '', file_get_contents("conf/HOST"));
 
-#------------------------
-
+// Get the Version of the application
 $VERSION='1.0';
 if (file_exists('./conf/VERSION')) $VERSION = file_get_contents('./conf/VERSION');
 
+// File Browser
+$FILEBROWSER=0;
+$URL_FILEBROWSER='/fb/';
+
 #------------------------
 
-// JSON schema
-$url_schema = $APPURL.'/conf/maggot-schema.json';
+// URL of the JSON Schema Validation API
+// see https://assertible.com/json-schema-validation
+$JSVAPI_URL="https://assertible.com/json";
+
+
+# OntoPortal URLs
+$ONTOPORTAL = [ 
+   'bioportal'  => 'https://data.bioontology.org/search', 
+   'agroportal' => 'https://data.agroportal.eu/search'
+];
 
 // Dataverse URL
-$dataverse_urls = array(
+$dataverse_urls = [
    'https://entrepot.recherche.data.gouv.fr',
    'https://demo.recherche.data.gouv.fr'
-);
+];
 $SERVER_URL='https://entrepot.recherche.data.gouv.fr';
 $DV_API = '/api/v1/search';
 $DV_LICENSE_ETALAB = 1;
 $PARENT='';
 
-
 // Zenodo URLs
-$zenodo_urls = array(
-   'https://zenodo.org',
-   'https://zenodo-rdm-qa.web.cern.ch'
-);
+$zenodo_urls = [ 'https://zenodo.org', 'https://zenodo-rdm-qa.web.cern.ch' ];
 $ZENODO_SERVER_URL='https://zenodo.org';
 $ZC_API = '/api/communities/';
 $ZENODO_API_TOKEN='';
@@ -95,11 +89,20 @@ $OAI_IDENTIFIER='pmb-bordeaux.fr';
 $OAI_SET='maggot';
 $OAI_DATE='2023-01-01';
 
+// ORCID API parameters
+$ORCID_CLIENT_ID = 'APP-81Z4YTAMWUMD62N2';
+$ORCID_OAUTH_URL = 'https://orcid.org/oauth';
+$ORCID_API_URL = 'https://pub.orcid.org/v3.0/csv-search';
+$ORCID_MAX_TIME = 3;
+
 // Help link (online documentation on GitHub)
 $maggot_doc_url="https://inrae.github.io/pgd-mmdt/";
 
 // Mapping file
 $mapping_conf= 'conf/mapping.txt';
+
+// JSON schema
+$url_schema = $APPURL.'/conf/maggot-schema.json';
 
 // Dataverse
 $dataverse_conf= 'conf/dataverse.txt';
@@ -122,7 +125,7 @@ $export_oai = 0;
 // EXPERIMENTAL : bloxberg Blockchain
 $BB_PUBLICKEY='';
 $BB_API_TOKEN='';
-$bloxberg_urls = array('https://certify.bloxberg.org/');
+$bloxberg_urls = [ 'https://certify.bloxberg.org/' ];
 $export_bloxberg = 0;
 
 // Name of the file that must be present in the data directory to authorize 
@@ -156,14 +159,6 @@ $KEYS_FILE = 'conf/apicodes.json';
 
 #------------------------
 
-// ORCID API parameters
-$ORCID_CLIENT_ID = 'APP-81Z4YTAMWUMD62N2';
-$ORCID_OAUTH_URL = 'https://orcid.org/oauth';
-$ORCID_API_URL = 'https://pub.orcid.org/v3.0/csv-search';
-$ORCID_MAX_TIME = 3;
-
-#------------------------
-
 // Configuring messaging for sending metadata to data managers
 $SENDMAIL=NULL;
 
@@ -176,19 +171,11 @@ $ADMINGROUP = 'admin';
 $AUTH_IP = NULL;
 
 # List of admin users (login names)
-$ADMINUSERS = array();
-
-#------------------------
-
-// URL of the JSON Schema Validation API
-// see https://assertible.com/json-schema-validation
-$JSVAPI_URL="https://assertible.com/json";
+$ADMINUSERS = [];
 
 #------------------------
 
 require_once('inc/config/mongodb.inc');
-
-#------------------------
 
 // Debugging information if requested
 $DEV = isset($_GET['debug']) ? $_GET['debug'] : 0;

@@ -497,11 +497,9 @@ function insert_resource(id, resTypes)
 	for (key in resTypes) opthml_1=opthml_1+'<option value="'+resTypes[key]+'">'+resTypes[key]+'</option>';
 	var myfieldHTML = '<table class="resource" width="100%"><tr><td width="200px"><span class="labeldiv">Resource Type</span></td><td><select id="resource-f1-'+id+'" name="resource-f1-'+id+'" class="form-control form-control-sm resource" onchange="statusentry=1;">'+opthml_1+'</select></td></tr>';
 
-	if (resource_media>0) {
-		vartocomplete[vartocomplete.length]= { variable : 'resource-f4-'+id, dico: 'mediatypes', minlen: 3, listener: 1, type: 0 };
-		autocompleteScript()
-		myfieldHTML += '<tr><td><span class="labeldiv">Media Type</span></td><td><div class="autocomplete form-group" style="width: 100%"><input class="form-control form-control-sm solo autocomplete" dico="mediatypes" type="text" name="resource-f4-'+id+'" id="resource-f4-'+id+'" placeholder="e.g. pdf, csv, xml, png, json, tab-separated-values, openxml, opendoc, msexcel, msword, ..." style="width: 100%" onchange="statusentry=1;"/></div><td></tr>';
-	}
+	vartocomplete[vartocomplete.length]= { variable : 'resource-f4-'+id, dico: 'mediatypes', minlen: 3, listener: 1, type: 0 };
+	autocompleteScript()
+	myfieldHTML += '<tr><td><span class="labeldiv">Media Type</span></td><td><div class="autocomplete form-group" style="width: 100%"><input class="form-control form-control-sm solo autocomplete" dico="mediatypes" type="text" name="resource-f4-'+id+'" id="resource-f4-'+id+'" placeholder="e.g. pdf, csv, xml, png, json, tab-separated-values, openxml, opendoc, msexcel, msword, ..." style="width: 100%" onchange="statusentry=1;"/></div><td></tr>';
 
 	myfieldHTML += '<tr><td><span class="labeldiv">Description</span></td><td><input class="form-control form-control-sm resource" type="text" name="resource-f2-'+id+'" value="" placeholder="enter a very short description" onchange="statusentry=1;"><td></tr><tr><td><span class="labeldiv">Location</span></td><td><input class="form-control form-control-sm resource" type="text" name="resource-f3-'+id+'" value="" placeholder="enter either an URL resource or a full path on a backup disk" onchange="statusentry=1;"><td></tr></table>';
 	return myfieldHTML;
@@ -522,8 +520,7 @@ function add_bouton_r(i=0)
 		listboite['resources']['compteur'] =  cur_cpt;
 		var fieldHTML = '<div class="resdiv"><br/>'+insert_resource(cur_cpt, listdico['resources'])+'<a href="javascript:void(0);" class="remove_button_r"><button type="button" class="btn btn-danger btn-xs" id="addrow'+i+'"><i class="fa fa-plus-circle" aria-hidden="true"></i> Remove the resource</button></a></div>';
 		$('.resource_wrapper').append(fieldHTML); //Add html
-		if (resource_media>0)
-			active_autocomplete();
+		active_autocomplete();
 	}
 }
 

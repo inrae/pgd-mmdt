@@ -11,7 +11,7 @@ $OPTIONS = [
 		'active' => $CONFIGURATION,
 		'row' => 3,
 		'label' => 'Configuration',
-		'url' => 'viewconf',
+		'url' => 'config',
 		'icon' => 'gear', 
 		'info' => '<b>Configure</b> the terminology definition file'
 	],

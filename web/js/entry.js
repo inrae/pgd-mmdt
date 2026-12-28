@@ -89,7 +89,7 @@ function load_data(json)
 			document.getElementsByName('resource-f1-'+i)[0].value=res[i-1]['datatype'];
 			document.getElementsByName('resource-f2-'+i)[0].value=res[i-1]['description'];
 			document.getElementsByName('resource-f3-'+i)[0].value=res[i-1]['location'];
-			if (resource_media>0 && res[i-1].hasOwnProperty('media'))
+			if (res[i-1].hasOwnProperty('media'))
 				document.getElementsByName('resource-f4-'+i)[0].value=res[i-1]['media'];
 		}
 		listboite['resources']['compteur']=res.length;
@@ -203,11 +203,9 @@ function toJSONString( form )
 			datatype=R[i].querySelector('select').value;
 			if (datatype.length>0) res.datatype=datatype;
 			// Media
-			if (resource_media>0) { 
-				res_media = R[i].querySelectorAll('input')[k].value;
-				if (res_media.length>0) res.media=res_media;
-				k++
-			}
+			res_media = R[i].querySelectorAll('input')[k].value;
+			if (res_media.length>0) res.media=res_media;
+			k++
 			// Description
 			description = R[i].querySelectorAll('input')[k].value;
 			if (description.length>0) res.description=description;

@@ -5,7 +5,6 @@
 # Copyright: (c) INRAE - 2022-2024
 #
 # Loading config file
-require_once ('inc/config/config.inc');
 require_once ('inc/functions/functions.inc');
 
 $RET="0";

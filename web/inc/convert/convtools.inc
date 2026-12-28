@@ -300,7 +300,6 @@ function tsv2schema($filename, $url_schema)
 // TSV to Template Doc  : Convert a terminology definition file to a template file for terminology documentation
 function tsv2doctmpl($filename)
 {
-	global $RESMEDIA;
 	$doctmpl="Type\tName\tDescription\n";
 	$section='';
 	do {
@@ -338,7 +337,7 @@ function tsv2doctmpl($filename)
 		}
 		$doctmpl .= "section\tresources\tThis section allows you to define all the resources you want\n";
 		$doctmpl .= "field\ttype\tChoose the type of the resoource\n";
-		if ($RESMEDIA) $doctmpl .= "field\tmedia\tChoose the media type of the resoource\n";
+		$doctmpl .= "field\tmedia\tChoose the media type of the resoource\n";
 		$doctmpl .= "field\tdescription\tProvide a concise and accurate description of the resource\n";
 		$doctmpl .= "field\tlocation\tA location can be anything:  a URL link, an absolute path in a tree, a text, ...\n";
 		fclose($handle);
@@ -350,7 +349,7 @@ function tsv2doctmpl($filename)
 // TSV to MD : Convert a terminology documentation file to Markdown
 function tsv2md($filename)
 {
-	global $checkboite, $RESMEDIA;
+	global $checkboite;
 
 	$md = "# Metadata documentation\n----\n\n";
 	$md .= "<font size=\"+1\"><b>Set of metadata as defined in the terminology.</b></font>\n\n---\n\n";
@@ -382,7 +381,7 @@ function tsv2md($filename)
 						$md .= "* If an item does not appear in the choices proposed, it is possible to enter it manually in the field provided for this purpose. Create a line for each new item to be added.\n\n";
 				} else {
 					if ($val[1]=='type') $md .= "### Resource Type\n\n* ".$val[2]."\n\n";
-					if ($RESMEDIA && $val[1]=='media') $md .= "### Media Type\n\n* ".$val[2]."\n\n";
+					if ($val[1]=='media') $md .= "### Media Type\n\n* ".$val[2]."\n\n";
 					if ($val[1]=='description') $md .= "### Description\n\n* ".$val[2]."\n\n";
 					if ($val[1]=='location') $md .= "### Location\n\n* ".$val[2]."\n\n";
 				}

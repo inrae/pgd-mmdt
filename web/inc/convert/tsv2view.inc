@@ -1,3 +1,12 @@
+<?php
+
+# Nom du fichier: tsv2view
+# Auteur(s): D.JACOB 
+# Copyright: (c) INRAE - 2022-2025
+#
+
+?>
+
 <!DOCTYPE html>
 <html lang="en" >
 
@@ -152,3 +161,4 @@ do
 <script>
 	$("[name='btn-conv2']").removeClass('btn-primary');  $("[name='btn-conv2']").addClass('menu-select');
 </script>
+

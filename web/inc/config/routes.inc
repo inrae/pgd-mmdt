@@ -28,8 +28,6 @@ $routes = [
 
   # Configuration
     'config'     => 'inc/convert/config.inc',
-    'copy'       => 'inc/convert/copy.inc',
-    'viewconf'   => 'inc/convert/viewconf.inc',
  
   # Documentation
     'doc'        => 'inc/doc/doc.inc',

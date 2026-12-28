@@ -54,7 +54,6 @@ $EXTERN = isset($_GET['extern']) ? 1 : $EXTERN;
 	var dataset = '<?= $dataset ?>';
 	var arrItems;
 	var url_schema = '<?= $url_schema; ?>';
-	var resource_media = '<?= $RESMEDIA; ?>';
 	var maxField = 10; //Checkboxes increment limitation
 	var maxResource = 20; //Resources increment limitation
 	var nameofrequired = [];

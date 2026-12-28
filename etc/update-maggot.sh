@@ -62,9 +62,6 @@ done
           [ -f "$PREV/$F" ] && sudo cp ./$PREV/$F ./$APP/$(dirname $F)/
      done
 
-     # ncloud
-     sudo cp -rf ./$PREV/ncloud ./$APP/
-
      # Cache
      sudo cp -rf ./$PREV/web/cache ./$APP/web/
      sudo chmod -R 777 ./$APP/web/cache
